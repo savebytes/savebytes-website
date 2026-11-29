@@ -239,9 +239,12 @@ p { text-wrap: pretty; }
 .stack { display: grid; gap: 28px; justify-items: start; }
 .pricing-fine { padding-block: var(--gap); }
 @media (max-width: 899px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+.term-note { display: none; }
 @media (max-width: 559px) {
-  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 26px; }
-  .term span { justify-content: center; width: 100%; padding-inline: 10px; }
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; margin-bottom: 12px; border-radius: 26px; }
+  .term span { justify-content: center; width: 100%; padding-inline: 10px; white-space: nowrap; }
+  .term i { display: none; }
+  .term-note { display: block; margin-bottom: 32px; color: var(--ink-2); font-size: var(--t-small); }
 }
 
 /* The quiet "this is here too" list: the coming-soon dots, at body size in secondary ink */

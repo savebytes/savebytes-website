@@ -46,6 +46,10 @@ export default function Pricing({ product: p }) {
             </label>
           ))}
         </fieldset>
+        {/* On phones the pills are too narrow for the note, so it sits under the switch instead. */}
+        {pr.terms.filter((t) => t.note).map((t) => (
+          <p key={t.id} className="term-note">Pay for {t.label} and get {t.note}.</p>
+        ))}
 
         <ul className="plans" aria-live="polite">
           {pr.plans.map((pl) => (
