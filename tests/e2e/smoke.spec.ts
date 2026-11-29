@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const pages = ['/', '/health', '/about', '/contact', '/privacy', '/writing', '/writing/the-3-minute-opd'];
+const pages = ['/', '/health', '/health/pricing', '/about', '/contact', '/privacy', '/terms', '/writing', '/writing/the-3-minute-opd'];
 
 for (const path of pages) {
   test(`${path} renders without errors or horizontal scroll`, async ({ page }) => {
@@ -50,5 +50,24 @@ test('the footer keeps the real email and the full-width name', async ({ page })
     await page.goto(path, { waitUntil: 'networkidle' });
     await expect(page.locator('footer a[href="mailto:ankit.singh4x@gmail.com"]')).toHaveCount(1);
     await expect(page.locator('footer .foot-name')).toHaveText('SaveBytes');
+    await expect(page.locator('footer a[href="/privacy"]')).toHaveText('Privacy Policy');
+    await expect(page.locator('footer a[href="/terms"]')).toHaveText('Terms');
+    await expect(page.locator('footer a[href="/health/pricing"]')).toHaveCount(1);
+  }
+});
+
+test('the footer name fills the frame and is cut off at the bottom, at every width', async ({ page }) => {
+  for (const width of [375, 768, 1280, 1600]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/', { waitUntil: 'networkidle' });
+    const m = await page.evaluate(() => {
+      const mark = document.querySelector('.foot-mark')!;
+      const r = document.createRange(); r.selectNodeContents(mark.querySelector('.foot-name')!);
+      const t = r.getBoundingClientRect(), box = mark.getBoundingClientRect(), pad = parseFloat(getComputedStyle(mark).paddingLeft);
+      return { inner: box.width - 2 * pad, text: t.width, textBottom: t.bottom, boxBottom: box.bottom };
+    });
+    expect(m.text / m.inner, String(width)).toBeGreaterThan(0.95);
+    expect(m.text, String(width)).toBeLessThanOrEqual(m.inner + 1);
+    expect(m.textBottom, String(width)).toBeGreaterThan(m.boxBottom); // cropped at the bottom edge
   }
 });

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "app/site.css"
+        ],
+        "createdAt": "2026-11-29T19:16:42.921Z",
+        "reason": "Owner asked for the footer wordmark fade from a reference screenshot (30 Nov 2026); DESIGN.md Footer Fade Rule"
+      }
+    ]
+  }
+}

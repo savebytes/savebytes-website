@@ -181,28 +181,74 @@ p { text-wrap: pretty; }
 @media (max-width: 899px) { .contact { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 559px) { .field-pair { grid-template-columns: minmax(0, 1fr); } }
 
-/* ---------- Footer (wording kept; the name returns at full width) ---------- */
+/* ---------- Footer: about line, three columns, the bottom bar, then the name filling the frame ---------- */
 .foot { background: var(--foot); color: #fff; overflow: hidden; }
 .foot ::selection { background: #fff; color: var(--foot); }
 .foot :focus-visible { outline-color: #fff; }
-.foot-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; padding-block: clamp(56px, 6vw, 88px) 24px; }
-.foot-about { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 340px; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 32px; padding-block: clamp(56px, 6vw, 88px) clamp(24px, 3vw, 40px); }
+.foot-about { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; max-width: 340px; }
 .foot-about p { color: var(--foot-2); font-size: var(--t-small); line-height: 1.55; }
-.foot a { color: var(--foot-2); text-decoration: none; }
-.foot a:hover { color: #fff; text-decoration: underline; }
-.foot-about > a { font-size: var(--t-small); }
-.foot-social { display: flex; gap: 4px; margin-left: -12px; }
-.foot-social a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 999px; }
-.foot-social a:hover { background: rgba(255, 255, 255, 0.1); }
-.foot-col { display: flex; flex-direction: column; }
-.foot-col h2 { font-size: var(--t-small); font-weight: 650; margin-bottom: 6px; }
-.foot-col a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-small); }
-.foot-name { font-size: min(calc((100vw - 2 * var(--gutter)) / 4.38), calc((1280px - 2 * var(--gutter)) / 4.38)); line-height: 0.8; letter-spacing: -0.055em; font-weight: 700; white-space: nowrap; margin-top: clamp(16px, 3vw, 48px); user-select: none; }
-.foot-end { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding-block: 28px; color: var(--foot-2); font-size: var(--t-small); }
+.foot a { color: var(--foot-2); text-decoration: none; transition: color 160ms var(--ease); }
+.foot a:hover { color: #fff; }
+.foot-col { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.foot-col h2 { font-size: var(--t-small); font-weight: 650; margin-bottom: 4px; }
+.foot-col a { display: inline-block; padding-block: 10px; line-height: 1.35; font-size: var(--t-small); }
+.foot-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 20px; color: var(--foot-2); font-size: var(--t-small); }
+.foot-end-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.foot-legal { display: flex; gap: 20px; }
+.foot-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+/* The Footer Fade Rule: the name is the one gradient on the site. It spans the frame at any width
+   (container units, no script), fades from grey into the footer, and is cut off at the bottom edge. */
+.foot-mark { container-type: inline-size; height: calc(100cqi / 4.38 * 0.74); overflow: hidden; margin-top: clamp(8px, 2vw, 24px); }
+.foot-name { font-size: calc(100cqi / 4.38); line-height: 1; letter-spacing: -0.055em; font-weight: 700; white-space: nowrap; user-select: none;
+  background: linear-gradient(180deg, #7b818b 0%, #4b5058 38%, #23262a 66%, var(--foot) 82%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@supports not (container-type: inline-size) {
+  .foot-mark { height: calc((100vw - 2 * var(--gutter)) / 4.38 * 0.74); }
+  .foot-name { font-size: min(calc((100vw - 2 * var(--gutter)) / 4.38), calc((1280px - 2 * var(--gutter)) / 4.38)); }
+}
 @media (max-width: 899px) {
-  .foot-top { grid-template-columns: 1fr 1fr; }
+  .foot-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .foot-about { grid-column: 1 / -1; max-width: none; }
 }
+@media (max-width: 559px) {
+  .foot-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-end { flex-direction: column; align-items: flex-start; }
+}
+
+/* ---------- Pricing: the term switch, plans as columns on the ground, then blocks ---------- */
+.terms { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 clamp(28px, 3.4vw, 44px); padding: 4px; border: 0; border-radius: 999px; background: var(--step); }
+.term { position: relative; }
+.term input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.term span { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; font-size: 1rem; font-weight: 500; color: var(--ink-2); transition: color 160ms var(--ease), background-color 160ms var(--ease); }
+.term i { font-style: normal; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+.term:hover span { color: var(--ink); }
+.term input:checked + span { background: var(--ground); color: var(--ink); font-weight: 650; }
+.term input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+.plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px clamp(24px, 4vw, 64px); }
+.plan { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; border-top: 2px solid var(--ink); }
+.plan-name { font-size: clamp(1.375rem, 1.9vw, 1.75rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+.plan-for { color: var(--ink-2); font-size: var(--t-small); }
+.plan-price { display: flex; flex-direction: column; gap: 2px; margin-top: 10px; }
+.plan-price b { font-size: var(--t-head); font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.plan-price span { color: var(--ink-2); font-size: var(--t-small); }
+.plan-limits { display: grid; margin-top: 12px; }
+.plan-limits div { display: flex; justify-content: space-between; gap: 16px; padding-block: 10px; border-top: 1px solid var(--step-2); font-size: var(--t-small); }
+.plan-limits dt { color: var(--ink-2); }
+.plan-limits dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.plans-extra { margin-top: 28px; color: var(--ink-2); }
+.stack { display: grid; gap: 28px; justify-items: start; }
+.pricing-fine { padding-block: var(--gap); }
+@media (max-width: 899px) { .plans { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 559px) {
+  .terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 26px; }
+  .term span { justify-content: center; width: 100%; padding-inline: 10px; }
+}
+
+/* The quiet "this is here too" list: the coming-soon dots, at body size in secondary ink */
+.soon.also { font-size: var(--t-body); font-weight: 500; color: var(--ink-2); gap: 6px 0; }
+.soon.also li:not(:first-child)::before { color: var(--line); }
+.close-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.close-link { font-weight: 600; text-decoration: underline; }
 
 /* ---------- The product picture (the product's own look) ---------- */
 .ui { background: #fff; border: 1px solid #e3e7ee; border-radius: 12px; overflow: hidden; font-size: 15px; line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums; container-type: inline-size; }

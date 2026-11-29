@@ -15,26 +15,36 @@ export const pages: Page[] = [
   { id: 'writing', path: '/writing', title: 'Writing · SaveBytes', description: 'Notes from SaveBytes on technology, strategy and how we build.' },
   { id: 'about', path: '/about', title: 'About SaveBytes', description: 'How a GitHub repository name became a software company, and how we build.' },
   { id: 'contact', path: '/contact', title: 'Contact SaveBytes', description: 'Talk to SaveBytes about your clinic, a partnership, or what we are building.' },
-  { id: 'privacy', path: '/privacy', title: 'Privacy · SaveBytes', description: 'How savebytes.in handles the details you send us.' },
+  { id: 'privacy', path: '/privacy', title: 'Privacy Policy · SaveBytes', description: 'How savebytes.in and SaveBytes Health handle personal data.' },
+  { id: 'terms', path: '/terms', title: 'Terms · SaveBytes', description: 'The terms for using savebytes.in and SaveBytes Health.' },
 ];
 
 type Link = { id: string; label: string; href: string };
-const productLinks: Link[] = PRODUCTS.map((p: { slug: string; nav: string }) => ({ id: p.slug, label: p.nav, href: '/' + p.slug }));
+type Product = { slug: string; nav: string; pricing?: unknown };
+const productLinks: Link[] = PRODUCTS.map((p: Product) => ({ id: p.slug, label: p.nav, href: '/' + p.slug }));
+// One pricing link per product that has prices. With a single product it is just "Pricing".
+const pricingLinks: Link[] = PRODUCTS.filter((p: Product) => p.pricing).map((p: Product, _i: number, all: Product[]) => ({
+  id: p.slug + '-pricing', label: all.length > 1 ? p.nav + ' pricing' : 'Pricing', href: '/' + p.slug + '/pricing',
+}));
 const writingLinks: Link[] = hasWriting() ? [{ id: 'writing', label: 'Writing', href: '/writing' }] : [];
+const about: Link = { id: 'about', label: 'About', href: '/about' };
+const contact: Link = { id: 'contact', label: 'Contact', href: '/contact' };
 
-/** Header: products, then Writing (once there is any), then About. Contact is the header's one action. */
-export const navLinks: Link[] = [...productLinks, ...writingLinks, { id: 'about', label: 'About', href: '/about' }];
+/** Header: products, their pricing, then Writing (once there is any), then About. Contact is the header's one action. */
+export const navLinks: Link[] = [...productLinks, ...pricingLinks, ...writingLinks, about];
 
-export const footerColumns = [
-  { title: 'Products', links: productLinks },
-  { title: 'Company', links: [...writingLinks, { id: 'about', label: 'About', href: '/about' }, { id: 'contact', label: 'Contact', href: '/contact' }] },
-  { title: 'Legal', links: [{ id: 'privacy', label: 'Privacy', href: '/privacy' }] },
+/** Footer: one column of places to go, plus the legal links in the bottom bar. */
+export const footerLinks: Link[] = [...productLinks, ...pricingLinks, ...writingLinks, about, contact];
+export const legalLinks: Link[] = [
+  { id: 'privacy', label: 'Privacy Policy', href: '/privacy' },
+  { id: 'terms', label: 'Terms', href: '/terms' },
 ];
 
 /** Every address in the sitemap. */
 export const sitemapPaths = (): string[] => [
   ...pages.filter((p) => p.id !== 'writing' || hasWriting()).map((p) => p.path),
   ...productLinks.map((l) => l.href),
+  ...pricingLinks.map((l) => l.href),
 ];
 
 export function metadataFor(title: string, description: string, path: string) {

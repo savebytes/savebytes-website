@@ -27,6 +27,13 @@ export default function Contact() {
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState({});
   const [sendErr, setSendErr] = React.useState('');
+  // Arriving from "Ask for a founding place" (/contact?topic=founding) starts the message for the visitor.
+  const [prefill, setPrefill] = React.useState('');
+  React.useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('topic') === 'founding') {
+      setPrefill('I would like a founding place for my clinic.');
+    }
+  }, []);
 
   const onBlur = (e) => {
     const n = e.target.name; if (!n || n === 'company_website') return;
@@ -91,7 +98,7 @@ export default function Contact() {
               <Field name="city" label="City" optional error={err.city} placeholder="Navi Mumbai" autoComplete="address-level2" maxLength={LIMITS.city} />
             </div>
             <Field name="reach" label="Phone or email" required error={err.reach} helper="Whichever you give us, that is how we will reply." autoComplete="on" maxLength={LIMITS.reach} />
-            <Field name="message" label="Message" optional as="textarea" rows={5} error={err.message} maxLength={LIMITS.message} />
+            <Field key={prefill} name="message" label="Message" optional as="textarea" rows={5} error={err.message} maxLength={LIMITS.message} defaultValue={prefill} />
             <div aria-hidden="true" className="honey"><label>Leave this empty<input type="text" name="company_website" tabIndex={-1} autoComplete="off" /></label></div>
             <div className="form-end">
               <button type="submit" className="act" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Sending…' : 'Send'}</button>

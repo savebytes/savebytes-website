@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { published } from '../writing/index.js';
 
 const date = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -26,17 +27,36 @@ export function WritingIndex({ posts }) {
   );
 }
 
-/** One article: title, date, then paragraphs; a paragraph starting with "## " is a heading. */
+/** Minutes to read the body at about 200 words a minute, never less than one. */
+const readingMinutes = (body) => Math.max(1, Math.round(body.join(' ').split(/\s+/).filter(Boolean).length / 200));
+
+/** Article structured data for search engines. "<" is escaped so the JSON cannot close the script tag. */
+const articleLd = (post) => JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  description: post.summary,
+  datePublished: post.date,
+  mainEntityOfPage: 'https://savebytes.in/writing/' + post.slug,
+  author: { '@type': 'Person', name: 'Ankit Singh' },
+  publisher: { '@type': 'Organization', name: 'SaveBytes', url: 'https://savebytes.in' },
+}).replace(/</g, '\\u003c');
+
+/** One article: title, date and reading time, then paragraphs; a paragraph starting with "## " is a heading. */
 export function Post({ post }) {
+  const all = published();
+  const next = all[all.findIndex((p) => p.slug === post.slug) + 1];
   return (
     <article className="frame read article">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: articleLd(post) }} />
       <header className="lede">
         <h1 className="t-display">{post.title}</h1>
-        <p className="small"><time dateTime={post.date}>{date(post.date)}</time></p>
+        <p className="small"><time dateTime={post.date}>{date(post.date)}</time> · {readingMinutes(post.body)} min read</p>
       </header>
       <div className="prose">
         {post.body.map((b, i) => (b.startsWith('## ') ? <h2 key={i} className="t-head">{b.slice(3)}</h2> : <p key={i}>{b}</p>))}
       </div>
+      {next && <p className="small">Next article: <Link href={'/writing/' + next.slug}>{next.title}</Link></p>}
       <p className="back"><Link href="/writing">All writing</Link></p>
     </article>
   );

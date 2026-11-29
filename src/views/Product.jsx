@@ -26,6 +26,13 @@ export default function Product({ product: p }) {
         </section>
       )}
 
+      {p.also && (
+        <section className="block" aria-labelledby="also">
+          <h2 id="also" className="t-head">{p.also.title}</h2>
+          <ul className="soon also">{p.also.items.map((s) => <li key={s}>{s}</li>)}</ul>
+        </section>
+      )}
+
       {p.soon && (
         <section className="block" aria-labelledby="soon">
           <h2 id="soon" className="t-head">{p.soon.title}</h2>
@@ -43,7 +50,10 @@ export default function Product({ product: p }) {
       {p.close && (
         <section className="close" aria-labelledby="close">
           <h2 id="close" className="t-head">{p.close.title}</h2>
-          <Link href="/contact" className="act">{p.close.action}</Link>
+          <div className="close-act">
+            <Link href="/contact" className="act">{p.close.action}</Link>
+            {p.pricing && <Link href={'/' + p.slug + '/pricing'} className="close-link">See pricing</Link>}
+          </div>
         </section>
       )}
     </div>

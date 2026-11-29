@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const pages = ['/', '/health', '/about', '/contact', '/privacy', '/writing', '/writing/the-3-minute-opd'];
+const pages = ['/', '/health', '/health/pricing', '/about', '/contact', '/privacy', '/terms', '/writing', '/writing/the-3-minute-opd'];
 
 test.describe('the rebuilt site', () => {
   test('home says who SaveBytes is and lists the products and pages', async ({ page }) => {
@@ -51,11 +51,26 @@ test.describe('the rebuilt site', () => {
     }
   });
 
-  test('light only: no theme toggle and no gradients', async ({ page }) => {
+  test('pricing: the term switch changes every price and only Pricing is current', async ({ page }) => {
+    await page.goto('/health/pricing', { waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Simple pricing.');
+    await expect(page.locator('header .top-nav a[aria-current="page"]')).toHaveText('Pricing');
+    const prices = () => page.locator('.plan-price b').allInnerTexts();
+    expect(await prices()).toEqual(['₹1,249', '₹2,916', '₹5,416']);
+    await page.getByRole('radio', { name: 'Monthly' }).check();
+    expect(await prices()).toEqual(['₹1,499', '₹3,499', '₹6,499']);
+    await page.getByRole('radio', { name: '3 months' }).check();
+    expect(await prices()).toEqual(['₹1,399', '₹3,299', '₹6,099']);
+    await page.getByRole('link', { name: 'Ask for a founding place' }).click();
+    await expect(page).toHaveURL(/\/contact\?topic=founding/);
+    await expect(page.getByLabel(/Message/)).toHaveValue('I would like a founding place for my clinic.');
+  });
+
+  test('light only: no theme toggle and no gradients except the footer name', async ({ page }) => {
     for (const path of pages) {
       await page.goto(path, { waitUntil: 'networkidle' });
       await expect(page.getByRole('button', { name: /theme/i })).toHaveCount(0);
-      const grads = await page.evaluate(() => [...document.querySelectorAll('body *')].map((el) => getComputedStyle(el).backgroundImage).filter((bg) => /gradient/.test(bg)));
+      const grads = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => !el.classList.contains('foot-name')).map((el) => getComputedStyle(el).backgroundImage).filter((bg) => /gradient/.test(bg)));
       expect(grads, path).toEqual([]);
     }
   });
@@ -64,7 +79,7 @@ test.describe('the rebuilt site', () => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto('/', { waitUntil: 'networkidle' });
     await page.getByRole('button', { name: 'Menu' }).click();
-    for (const name of ['Health', 'Writing', 'About', 'Get in touch']) await expect(page.locator('#menu').getByRole('link', { name })).toBeVisible();
+    for (const name of ['Health', 'Pricing', 'Writing', 'About', 'Get in touch']) await expect(page.locator('#menu').getByRole('link', { name })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#menu')).toHaveCount(0);
   });

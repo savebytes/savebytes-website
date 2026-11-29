@@ -31,8 +31,8 @@ SaveBytes builds focused software that wastes nothing: fewer steps, less waiting
 ## Capabilities and Constraints
 
 - Stack: Next.js 14 App Router, static export, React 18. Deployed as static files.
-- Pages: Home, product pages (`/health` first), About, Contact, Privacy.
-- SaveBytes Health: version 1 is ready (registration, appointments and queue, vitals, consultation, signed prescription PDF). Coming soon: ABDM, laboratory, pharmacy, patient app. No dates.
+- Pages: Home, product pages (`/health` first) with their pricing (`/health/pricing`), Writing, About, Contact, Privacy Policy, Terms.
+- SaveBytes Health: version 1 is ready (registration, appointments and queue, vitals, consultation, signed prescription PDF, bills and receipts, dental pack, early child-care pack, staff roles and two-step sign-in, branches, export). Coming soon: automatic reminders, patient app, ABDM, laboratory, pharmacy. No dates. What may be claimed follows the Product Truth tab of the Master Plan sheet (section 4).
 - The platform behind the products, the roadmap, triggers for future work and internal plans are not public.
 - Light theme only for now.
 
@@ -51,7 +51,8 @@ SaveBytes builds focused software that wastes nothing: fewer steps, less waiting
 
 - Logo: `src/components/ds/index.js` Logo component (to be copied out unchanged).
 - Founder portrait: `public/img/founder-sm.jpg` (112px).
-- No customers, testimonials, certifications, metrics or prices exist. None may be invented.
+- Prices are published on `/health/pricing` (decided 30 Nov 2026 from a competitor scan: Solo, Clinic, Centre; monthly, 3, 6 or 12 months; founding offer for the first 10 clinics). They live only in `src/products/index.js`.
+- No customers, testimonials, certifications or metrics exist. None may be invented.
 
 ## Product Principles
 

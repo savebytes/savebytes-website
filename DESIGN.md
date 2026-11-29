@@ -182,6 +182,8 @@ Flat. There are no shadows anywhere at rest or on hover. Depth is one tonal step
 ### Named Rules
 **The No Shadow Rule.** Surfaces are flat at rest and stay flat on hover. State changes by tone, never by shadow, blur or glass.
 
+**The Footer Fade Rule.** The one gradient on the site is the footer name: a vertical fade from grey into the footer ground, clipped to the letters. Requested by the owner on 30 Nov 2026 from a reference. Nothing else may use it.
+
 ## Shapes
 
 Gently rounded panels (6px) for directory rows, writing panels, the contact-form panel, the picture mat and fields. Fully round pills (999px) for the action, nav links, the menu button and social icon targets. Round (50%) for the founder portrait and the sent check mark. No outlines on panels, no gradients, no clipped or angled silhouettes.
@@ -218,7 +220,13 @@ The picture mat is the one tone-step surface that is not a link: it holds the pa
 
 ### Navigation
 - **Header:** logo left, product and page links as 44px pills in secondary ink at 500 (hover: ink on tone step; current page: ink at 650), then the small action. Below 760px the links and action fold into a menu button that opens a full-width sheet of large (1.5rem, 650) links.
-- **Footer:** footer ground, white logo, the about line, email, social icon targets (44px, hover white at 10%), three link columns (Products, Company, Legal), the full-width "SaveBytes" name (700, -0.055em, sized to the frame), then the copyright and the page weight.
+- **Footer:** footer ground; the white logo and the about line; three short columns (Quick links from the registries, Contact with WhatsApp and email, Social as text links); a bottom bar with "© 2026 SaveBytes. All rights reserved." on the left and the page weight plus Privacy Policy and Terms on the right; then the "SaveBytes" name (700, -0.055em) filling the frame at every width (container units, `100cqi / 4.38`), fading from grey into the footer ground and cut off at the bottom edge.
+
+### Pricing
+A product's pricing page (`/<slug>/pricing`) is drawn from its registry entry. A term switch (a radio group: pills on a tone-step track, the chosen one on the ground) changes every price. Plans sit on the ground as three columns under a 2px ink rule, not panels, since they are not links: name, one line, the price at headline size with what is billed in small, then limits as a hairline-ruled list. Then blocks: what every plan includes (the quiet dot list), the founding offer with the page's one action, questions clinics ask (definitions), and fine print.
+
+### Quiet lists
+"Also there" and "Every plan includes" use the coming-soon dot list at body size, weight 500, in secondary ink: a subtle line of what else is in the product, never cards.
 
 ### Logo
 The SaveBytes logo (split byte mark on its 48-unit grid and the wordmark) is used unchanged and never animated. Tones: brand (blue mark, ink word), health (blue and teal halves with "Health" after the name), white (on the footer).
@@ -247,7 +255,7 @@ One authored moment: the opening settles in (opacity and 14px rise over 900ms, e
 - **Do** accept the slashed zero; the typeface has no other zero.
 
 ### Don't:
-- **Don't** use gradients, glass, blur or shadows, at rest or on hover.
+- **Don't** use gradients, glass, blur or shadows, at rest or on hover (the footer name's fade is the one exception).
 - **Don't** put a label, eyebrow or numbered label above a heading.
 - **Don't** build icon cards or rows of feature cards.
 - **Don't** put more than one picture on a page.

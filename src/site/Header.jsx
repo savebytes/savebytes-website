@@ -11,7 +11,10 @@ export default function Header() {
   const path = usePathname() || '/';
   const [open, setOpen] = React.useState(false);
   const button = React.useRef(null);
-  const here = (href) => path === href || path.startsWith(href + '/');
+  // The current link is the longest one the path sits under, so /health/pricing marks Pricing, not Health.
+  const under = (href) => path === href || path.startsWith(href + '/');
+  const current = [...navLinks.map((l) => l.href), '/contact'].filter(under).sort((a, b) => b.length - a.length)[0];
+  const here = (href) => href === current;
 
   React.useEffect(() => setOpen(false), [path]);
   React.useEffect(() => {
