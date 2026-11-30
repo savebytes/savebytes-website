@@ -4,11 +4,11 @@
  * and change the slug.
  *
  * Page blocks render top to bottom; leave out any block a product has nothing for.
- *   picture: the one rebuilt screen (a component name from src/products/screens)
- *   now:     what the product does today (short lines)
- *   soon:    what is coming, with no dates
- *   data:    how the product treats your data (short lines)
- *   close:   the closing invitation
+ *   picture:  the one rebuilt screen (a component name from src/products/screens)
+ *   sections: the body, each a list of facts, plain lines or the quiet dot line (see the Health entry)
+ *   soon:     what is coming, with no dates
+ *   close:    the closing invitation
+ *   pricing:  plans for /<slug>/pricing
  */
 export const PRODUCTS = [
   {
@@ -19,48 +19,72 @@ export const PRODUCTS = [
     status: 'Version 1 is ready. Dental, child care and general medicine.',
     tone: 'health',
     meta: {
-      title: 'SaveBytes Health · Patient records for clinics',
-      description: 'Patient records, prescriptions and bills for clinics, in one place. Dental, child care and general medicine.',
+      title: 'SaveBytes Health · Clinic management software and EMR for India',
+      description: 'Clinic software for India: one live queue, prescriptions on WhatsApp, GST-ready bills, a phone app and handwriting on a tablet. Dental, child care and general medicine.',
     },
     picture: 'HealthToday',
-    now: {
-      title: 'What it does',
-      items: [
-        ['Registration and the queue', 'Find or register a patient in seconds. Appointments, walk-ins and tokens, the same on every screen.'],
-        ['Consultation', 'The nurse records vitals; the doctor sees them beside the note, then signs a prescription printed with the clinic’s name.'],
-        ['Bills and receipts', 'The bill builds itself from the visit. Cash, UPI, card or a split. GST documents when you need them.'],
-        ['Dental', 'Tooth chart, findings, treatment plans with estimates, and recalls.'],
-        ['Child care', 'Growth charts on the WHO curves, vaccinations and well-baby visits. Early: a pediatrician is reviewing it with us.'],
-        ['Your team', 'Each person sees only what their role needs. Two-step sign-in for doctors and admins. More than one branch.'],
-      ],
-    },
-    // The quiet "this is here too" line under What it does.
-    also: {
-      title: 'Also there',
-      items: [
-        'Prescription favourites',
-        'Repeat last prescription',
-        'Allergies on every screen',
-        'Prescriptions on WhatsApp',
-        'Consent with signature',
-        'Lab work tracking',
-        'Advances and refunds',
-        'Day’s collections',
-        'Patient documents',
-        'Export everything',
-      ],
-    },
+    /**
+     * The page body, top to bottom, in the order a clinic owner cares about (ranked 1 Dec 2026 from
+     * savebytes-health docs/marketing/MARKETABLE_FEATURES.md). Each section is one of:
+     *   facts: [term, line, stage?] rows      plain: short sentences      dots: the quiet "this is here too" line
+     * A stage ('Pilot', 'Draft') is shown beside the term, as honestly as the product labels it.
+     */
+    sections: [
+      {
+        id: 'does', title: 'What it does', kind: 'facts',
+        items: [
+          ['The clinic day', 'Bookings, walk-ins and tokens in one live queue that the desk, the nurse and the doctor all see. The doctor writes the visit on one screen and signs it when done.'],
+          ['Prescriptions', 'Favourites, saved sets, or repeat the last one in a tap. A known allergy shows beside the medicine. A PDF on your letterhead, sent on WhatsApp or SMS.'],
+          ['Bills', 'The fee is added at check-in, and a free follow-up is not charged twice. Cash, UPI, card or a mix, A4 or 80 mm receipts, GST documents, and one file for your CA.'],
+        ],
+      },
+      {
+        id: 'way', title: 'Made for how you work', kind: 'facts',
+        items: [
+          ['On your phone', 'The SaveBytes Health app opens your clinic full screen, with your name and logo. Print, save or share bills and prescriptions, and switch between clinics. For Android and iPhone, reaching the app stores soon.'],
+          ['Write by hand', 'Prefer a pen? Write on a tablet, on your own letterhead. It is saved on the visit as a PDF and sent like any prescription.'],
+        ],
+      },
+      {
+        id: 'specialty', title: 'For your specialty', kind: 'facts',
+        items: [
+          ['Dental', 'A tooth chart by surface, treatment plans and estimates, root canals over several sittings, lab work, and consent in English, Hindi or Marathi.', 'Pilot'],
+          ['Child care', 'Growth on the WHO curves, vaccines given, due and overdue, and one list of doses due for the desk.', 'Draft'],
+          ['General medicine', 'Quick and full consultations, with forms for fever, cough, check-ups and follow-ups.', 'Draft'],
+        ],
+        note: 'Every specialty is in every plan. Pilot: ready to use with us beside you. Draft: built, and being checked by a practising doctor.',
+      },
+      {
+        id: 'data', title: 'Your records stay yours', kind: 'plain',
+        items: [
+          'The desk, the nurse and the doctor each see only their part. The server enforces it, not just the screen.',
+          'Doctors see no money unless you allow it.',
+          'A signed visit is locked. A correction is added under it as a dated note.',
+          'Each clinic’s records are kept apart. Download every record and file, any time, in the open FHIR format.',
+        ],
+      },
+      {
+        id: 'also', title: 'Also there', kind: 'dots',
+        items: [
+          'Search names typed in Hindi',
+          'Duplicate check at registration',
+          'Family links',
+          'Online booking from your website',
+          'Reports that show how they were counted',
+          'Your logo on every print',
+          'More than one branch',
+          'Two-step sign-in',
+          'Activity log',
+          'Advances and refunds',
+          'Day-end cash count',
+          'Referral letters',
+          'Setup checklist',
+        ],
+      },
+    ],
     soon: {
       title: 'Coming soon',
       items: ['Automatic reminders', 'Patient app', 'ABDM', 'Laboratory', 'Pharmacy'],
-    },
-    data: {
-      title: 'Your records stay yours',
-      items: [
-        'Each clinic’s records are kept separate from every other clinic.',
-        'Staff see only what their role allows.',
-        'Every change is recorded, and your records can be exported.',
-      ],
     },
     close: { title: 'Run a clinic and want to try it?', action: 'Get in touch' },
 
@@ -70,7 +94,7 @@ export const PRODUCTS = [
      */
     pricing: {
       meta: {
-        title: 'Pricing · SaveBytes Health',
+        title: 'Pricing · SaveBytes Health clinic software',
         description: 'Simple pricing for SaveBytes Health. Every specialty in every plan, from ₹1,249 a month.',
       },
       title: 'Simple pricing.',
@@ -102,7 +126,7 @@ export const PRODUCTS = [
       extra: 'Need one more doctor? ₹599 a month on any plan.',
       includes: {
         title: 'Every plan includes',
-        items: ['Dental', 'Child care', 'General medicine', 'Prescriptions on WhatsApp', 'Bills and receipts', 'Staff roles', 'Two-step sign-in', 'Export everything', 'Help to get started'],
+        items: ['Dental', 'Child care', 'General medicine', 'Phone app', 'Write by hand', 'Prescriptions on WhatsApp', 'Bills and GST', 'Online booking', 'Staff roles', 'Export everything', 'Help to get started'],
       },
       founding: {
         title: 'Founding clinics',

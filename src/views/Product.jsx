@@ -2,12 +2,28 @@ import React from 'react';
 import Link from 'next/link';
 import Icon from '../site/Icon';
 import { SCREENS } from '../products/screens';
+import { site } from '../config/site';
+
+/** The product for search engines: what it is, where it runs, and its price range when it has one. */
+const productLd = (p) => {
+  const ld = {
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: p.meta.description,
+    url: site.url + '/' + p.slug, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Clinic management and EMR',
+    operatingSystem: 'Web, Android, iOS', inLanguage: 'en-IN', publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  };
+  if (p.pricing) {
+    const all = p.pricing.plans.flatMap((pl) => Object.values(pl.price));
+    ld.offers = { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: p.pricing.plans.length, url: site.url + '/' + p.slug + '/pricing' };
+  }
+  return JSON.stringify(ld).replace(/</g, '\\u003c');
+};
 
 /** The standard product page. Every product uses it; a product leaves out blocks it has nothing for. */
 export default function Product({ product: p }) {
   const Picture = p.picture ? SCREENS[p.picture] : null;
   return (
     <div className="frame product">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productLd(p) }} />
       <section className="lede" aria-labelledby="product-title">
         <h1 id="product-title" className="t-display">{p.name}</h1>
         <p className="t-lead">{p.line}</p>
@@ -17,33 +33,28 @@ export default function Product({ product: p }) {
 
       {Picture && <figure className="picture"><Picture /></figure>}
 
-      {p.now && (
-        <section className="block" aria-labelledby="now">
-          <h2 id="now" className="t-head">{p.now.title}</h2>
-          <dl className="facts">
-            {p.now.items.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}
-          </dl>
+      {(p.sections || []).map((sec) => (
+        <section key={sec.id} className="block" aria-labelledby={sec.id}>
+          <h2 id={sec.id} className="t-head">{sec.title}</h2>
+          <div className="stack">
+            {sec.kind === 'facts' && (
+              <dl className="facts">
+                {sec.items.map(([t, d, stage]) => (
+                  <div key={t}><dt>{t}{stage && <span className="stage">{stage}</span>}</dt><dd>{d}</dd></div>
+                ))}
+              </dl>
+            )}
+            {sec.kind === 'plain' && <ul className="plain">{sec.items.map((s) => <li key={s}>{s}</li>)}</ul>}
+            {sec.kind === 'dots' && <ul className="soon also">{sec.items.map((s) => <li key={s}>{s}</li>)}</ul>}
+            {sec.note && <p className="small">{sec.note}</p>}
+          </div>
         </section>
-      )}
-
-      {p.also && (
-        <section className="block" aria-labelledby="also">
-          <h2 id="also" className="t-head">{p.also.title}</h2>
-          <ul className="soon also">{p.also.items.map((s) => <li key={s}>{s}</li>)}</ul>
-        </section>
-      )}
+      ))}
 
       {p.soon && (
         <section className="block" aria-labelledby="soon">
           <h2 id="soon" className="t-head">{p.soon.title}</h2>
           <ul className="soon">{p.soon.items.map((s) => <li key={s}>{s}</li>)}</ul>
-        </section>
-      )}
-
-      {p.data && (
-        <section className="block" aria-labelledby="data">
-          <h2 id="data" className="t-head">{p.data.title}</h2>
-          <ul className="plain">{p.data.items.map((s) => <li key={s}>{s}</li>)}</ul>
         </section>
       )}
 

@@ -8,7 +8,7 @@ export async function generateStaticParams() {
 }
 export function generateMetadata({ params }) {
   const p = getPost(params.slug);
-  return p ? metadataFor(p.title + ' · SaveBytes', p.summary, '/writing/' + p.slug) : {};
+  return p ? metadataFor(p.title + ' · SaveBytes', p.summary, '/writing/' + p.slug, { type: 'article', publishedTime: p.date, authors: ['Ankit Singh'] }) : {};
 }
 export default function Page({ params }) {
   const p = getPost(params.slug);

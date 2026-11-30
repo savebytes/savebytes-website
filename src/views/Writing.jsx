@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { published } from '../writing/index.js';
+import { site } from '../config/site';
 
 const date = (iso) => new Date(iso + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -37,9 +38,12 @@ const articleLd = (post) => JSON.stringify({
   headline: post.title,
   description: post.summary,
   datePublished: post.date,
-  mainEntityOfPage: 'https://savebytes.in/writing/' + post.slug,
-  author: { '@type': 'Person', name: 'Ankit Singh' },
-  publisher: { '@type': 'Organization', name: 'SaveBytes', url: 'https://savebytes.in' },
+  dateModified: post.date,
+  image: site.url + '/og.png',
+  inLanguage: 'en-IN',
+  mainEntityOfPage: site.url + '/writing/' + post.slug,
+  author: { '@type': 'Person', name: site.founder.name, url: site.url + '/about' },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url, logo: { '@type': 'ImageObject', url: site.url + '/apple-touch-icon.png' } },
 }).replace(/</g, '\\u003c');
 
 /** One article: title, date and reading time, then paragraphs; a paragraph starting with "## " is a heading. */

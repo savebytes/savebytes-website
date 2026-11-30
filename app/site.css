@@ -116,7 +116,8 @@ p { text-wrap: pretty; }
 .facts dt { font-weight: 650; }
 .facts dd { color: var(--ink-2); max-width: 60ch; }
 .soon { display: flex; flex-wrap: wrap; gap: 8px 0; font-size: var(--t-lead); font-weight: 650; }
-.soon li:not(:first-child)::before { content: "·"; margin-inline: 0.6em; color: var(--ink-2); font-weight: 400; }
+/* The dot trails each item, so a wrapped line never starts with one */
+.soon li:not(:last-child)::after { content: "·"; margin-inline: 0.6em; color: var(--ink-2); font-weight: 400; }
 .plain { display: grid; gap: 14px; }
 .plain li { max-width: 60ch; }
 .close { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-block: var(--gap) var(--gap); }
@@ -249,7 +250,8 @@ p { text-wrap: pretty; }
 
 /* The quiet "this is here too" list: the coming-soon dots, at body size in secondary ink */
 .soon.also { font-size: var(--t-body); font-weight: 500; color: var(--ink-2); gap: 6px 0; }
-.soon.also li:not(:first-child)::before { color: var(--line); }
+.soon.also li:not(:last-child)::after { color: var(--line); }
+.stage { display: inline-block; margin-left: 10px; padding: 1px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); vertical-align: 2px; }
 .close-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
 .close-link { font-weight: 600; text-decoration: underline; }
 

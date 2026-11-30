@@ -9,7 +9,12 @@ import { analyticsConfig } from '../src/lib/analytics';
 export const metadata = {
   metadataBase: new URL(site.url),
   ...pageMetadata('home'),
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/favicon.svg', apple: '/apple-touch-icon.png' },
+  // Search Console and Bing ownership checks. Set these in the deploy environment (see docs/SEO_SETUP.md).
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 /** Who we are, for search engines: name, address, contact and profiles, all from src/config/site. */
@@ -18,7 +23,9 @@ const orgLd = {
   '@type': 'Organization',
   name: site.name,
   url: site.url,
-  logo: site.url + '/favicon.svg',
+  logo: site.url + '/apple-touch-icon.png',
+  description: site.description,
+  areaServed: 'IN',
   email: site.email.address,
   address: { '@type': 'PostalAddress', addressLocality: 'Navi Mumbai', addressRegion: 'Maharashtra', addressCountry: 'IN' },
   founder: { '@type': 'Person', name: site.founder.name },

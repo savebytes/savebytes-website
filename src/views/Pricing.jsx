@@ -19,18 +19,26 @@ export default function Pricing({ product: p }) {
     return `a month, ${inr(total)} billed every ${term.months} months`;
   };
 
-  const ld = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: p.name,
-    applicationCategory: 'MedicalApplication',
-    operatingSystem: 'Web',
-    offers: pr.plans.map((pl) => ({ '@type': 'Offer', name: pl.name, price: pl.price.m1, priceCurrency: 'INR' })),
-  };
+  // The plans and the questions, for search engines. Monthly prices; GST is not included.
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: p.name,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web, Android, iOS',
+      offers: pr.plans.map((pl) => ({ '@type': 'Offer', name: pl.name, description: pl.for, price: pl.price.m1, priceCurrency: 'INR' })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: pr.faq.items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+  ];
 
   return (
     <div className="frame pricing">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <section className="lede" aria-labelledby="pricing-title">
         <h1 id="pricing-title" className="t-display">{pr.title}</h1>
         <p className="t-lead">{pr.line}</p>
