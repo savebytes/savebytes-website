@@ -28,7 +28,7 @@ const card = {
   h1 { font-size: 92px; line-height: 1.0; letter-spacing: -0.035em; font-weight: 650; max-width: 13ch; padding-bottom: 44px; }
   .band { height: 160px; background: #111315; color: #b9bfc8; display: flex; align-items: center; justify-content: space-between; padding: 0 72px; font-size: 30px; }
   .band b { color: #fff; font-weight: 600; }`,
-  html: `<div class="top"><div class="brand">${mark}SaveBytes</div><h1>Quiet software for busy places.</h1></div>
+  html: `<div class="top"><div class="brand">${mark}SaveBytes</div><h1>We find the slow part of the day.</h1></div>
   <div class="band"><span><b>SaveBytes Health</b> · clinic software from Navi Mumbai</span><span>savebytes.in</span></div>`,
 };
 const icon = { css: `svg { width: 180px; height: 180px; display: block; }`, html: mark };

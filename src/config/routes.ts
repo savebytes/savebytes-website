@@ -11,7 +11,7 @@ type Page = { id: string; path: string; title: string; description: string };
  * footer, sitemap and page metadata are all built from these three sources.
  */
 export const pages: Page[] = [
-  { id: 'home', path: '/', title: 'SaveBytes · Quiet software for busy places, starting with clinics', description: site.description },
+  { id: 'home', path: '/', title: 'SaveBytes · We find the slow part of the day', description: site.description },
   { id: 'writing', path: '/writing', title: 'Writing · SaveBytes', description: 'Notes from SaveBytes on technology, strategy and how we build.' },
   { id: 'about', path: '/about', title: 'About SaveBytes', description: 'How a GitHub repository name became a software company, and how we build.' },
   { id: 'contact', path: '/contact', title: 'Contact SaveBytes', description: 'Talk to SaveBytes about your clinic, a partnership, or what we are building.' },

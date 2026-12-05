@@ -5,7 +5,7 @@ const pages = ['/', '/health', '/health/pricing', '/about', '/contact', '/privac
 test.describe('the rebuilt site', () => {
   test('home says who SaveBytes is and lists the products and pages', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Quiet software for busy places.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('We find the slow part of the day.');
     const dir = page.getByRole('list', { name: 'Where to go' });
     await expect(dir.getByRole('link', { name: /SaveBytes Health/ })).toHaveAttribute('href', '/health');
     await expect(dir.getByRole('link', { name: /Writing/ })).toHaveAttribute('href', '/writing');

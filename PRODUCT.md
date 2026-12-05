@@ -41,7 +41,7 @@ SaveBytes builds focused software that wastes nothing: fewer steps, less waiting
 - The SaveBytes logo (split byte mark and wordmark) is used exactly as it is and is never animated.
 - Footer wording and the full-width "SaveBytes" name in the footer are kept.
 - About, Contact and Privacy wording are kept.
-- Home headline: "Quiet software for busy places."
+- Home headline: "We find the slow part of the day." The home opening is a full-height stage: the statement, one plain line, and the "what we take out of the day" board, over an ink line field drawn on a canvas (not shown on phones).
 - Colour: white ground, near-black ink, SaveBytes blue (#2F5BFF) only on the logo and the single action per page.
 - A new typeface for the website; IBM Plex stays in the product only.
 - At most one picture per page. The Health page shows one rebuilt product screen with fictional data.

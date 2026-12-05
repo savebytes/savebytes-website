@@ -34,6 +34,7 @@
   --gap: clamp(56px, 7vw, 104px);
   --radius: 6px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-slow: cubic-bezier(0.22, 1, 0.24, 1);
   color-scheme: light;
 }
 
@@ -92,11 +93,40 @@ p { text-wrap: pretty; }
 /* ---------- Opening of every page ---------- */
 .lede { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(20px, 2.4vw, 32px); padding-block: clamp(56px, 9vw, 136px) clamp(40px, 5vw, 72px); }
 .lede-act { margin-top: 8px; }
+/* Home opening: each display line sits in its own clip, so it can rise into view. */
+.board { display: flex; flex-direction: column; perspective: 900px; }
+.board-line { display: block; }
+.board-word { display: inline-block; white-space: nowrap; }
+.board-ch { display: inline-block; transform-origin: 50% 85%; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; color: var(--ink-2); }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--ink-2); flex: none; }
+
+/* What we take out of the day. Static and fully readable by default: every
+   item is listed, each piece of friction struck out, its replacement under it. */
+.fric { width: 100%; max-width: 600px; margin-top: clamp(8px, 1.4vw, 16px); padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius); background: var(--step); }
+.fric-label { display: block; margin-bottom: 14px; font-weight: 600; letter-spacing: 0.02em; }
+.fric-list { display: grid; gap: 16px; }
+.fric-slot { display: block; }
+.fric-was { display: inline; color: var(--ink-2); text-decoration: line-through; text-decoration-thickness: 1px; text-decoration-color: var(--ink-2); }
+.fric-now { display: block; margin-top: 3px; font-weight: 650; color: var(--ink); text-wrap: pretty; }
 .status { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
 
+/* ---------- Home: the stage, then the directory ---------- */
+/* The hero fills the screen, with the field drawn behind the statement.
+   The field is masked away under the text so the words keep a clean ground. */
+.opening { position: relative; display: flex; align-items: center; isolation: isolate; padding-block: clamp(48px, 7vw, 96px); overflow: clip; }
+.field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(to right, transparent 36%, #000 62%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 36%, #000 62%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+/* On a phone the field only crowds the words, so it is not drawn at all:
+   the observer then stops the render loop and nothing is painted. */
+@media (max-width: 759px) { .field { display: none; } }
+.opening-in { display: flex; flex-direction: column; align-items: flex-start; gap: clamp(16px, 2vw, 26px); }
+@media (min-width: 760px) and (min-height: 700px) { .opening { min-height: calc(100svh - 72px); } }
+
 /* ---------- Home: statement, then the directory ---------- */
-.home { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: clamp(32px, 5vw, 64px); }
-@media (min-width: 1100px) and (min-height: 640px) { .home { min-height: calc(100svh - 72px); } }
+.home { display: flex; flex-direction: column; justify-content: space-between; padding-block: 0 clamp(32px, 5vw, 64px); }
 .dir { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 8px; }
 .dir-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; height: 100%; padding: clamp(22px, 2.4vw, 32px) clamp(22px, 2.4vw, 32px); border-radius: var(--radius); background: var(--step); text-decoration: none; transition: background-color 200ms var(--ease); }
 .dir-row:hover { background: var(--step-2); }
@@ -281,7 +311,7 @@ p { text-wrap: pretty; }
 /* ---------- Motion: one authored moment, the opening settling in ---------- */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes settle { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .lede > *, .contact-intro > * { animation: settle 900ms var(--ease) both; }
+  .lede:not(.lede--home) > *, .contact-intro > * { animation: settle 900ms var(--ease) both; }
   .lede > :nth-child(2), .contact-intro > :nth-child(2) { animation-delay: 80ms; }
   .lede > :nth-child(3), .contact-intro > :nth-child(3) { animation-delay: 160ms; }
   .lede > :nth-child(4) { animation-delay: 240ms; }
@@ -292,5 +322,45 @@ p { text-wrap: pretty; }
   .dir li:nth-child(4) { animation-delay: 420ms; }
   .dir li:nth-child(5) { animation-delay: 480ms; }
   .picture { animation: settle 1000ms var(--ease) 260ms both; }
+
+  /* The home opening: the sign flips over. Every character hinges down onto
+     its baseline, left to right, and the rest of the opening follows.
+     Transform and opacity only, so it stays on the compositor. */
+  @keyframes board-flip {
+    from { opacity: 0; transform: rotateX(-88deg) translate3d(0, 0.16em, 0); }
+    60%  { opacity: 1; }
+    to   { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0); }
+  }
+  .board-ch { animation: board-flip 760ms var(--ease-slow) both; animation-delay: calc(var(--i) * 16ms + 100ms); }
+
+  /* With motion, the list becomes one board that turns: the friction appears,
+     a line goes through it, and the replacement lands underneath. 4 x 5s. */
+  .fric { position: relative; }
+  .fric-list { display: grid; }
+  .fric-slot { grid-area: 1 / 1; animation: fric-slot 20s var(--ease) infinite both; animation-delay: calc(var(--n) * 5s); }
+  .fric-was { animation: fric-strike 20s var(--ease) infinite both; animation-delay: calc(var(--n) * 5s); }
+  .fric-now { animation: fric-now 20s var(--ease) infinite both; animation-delay: calc(var(--n) * 5s); }
+  @keyframes fric-slot {
+    0%          { opacity: 0; transform: translate3d(0, 12px, 0); }
+    3%, 22%     { opacity: 1; transform: none; }
+    25%, 100%   { opacity: 0; transform: translate3d(0, -10px, 0); }
+  }
+  @keyframes fric-strike {
+    0%, 4%      { text-decoration-color: transparent; }
+    14%, 100%   { text-decoration-color: var(--ink-2); }
+  }
+  @keyframes fric-now {
+    0%, 11%     { opacity: 0; transform: translate3d(0, 9px, 0); }
+    17%, 100%   { opacity: 1; transform: none; }
+  }
+  .opening-in .eyebrow { animation: settle 700ms var(--ease) both; }
+  .opening-in .t-lead { animation: settle 900ms var(--ease) 1020ms both; }
+  .opening-in .fric { animation: settle 900ms var(--ease) 1200ms both; }
+  .home .dir li { animation-duration: 1000ms; }
+  .home .dir li:nth-child(1) { animation-delay: 1340ms; }
+  .home .dir li:nth-child(2) { animation-delay: 1420ms; }
+  .home .dir li:nth-child(3) { animation-delay: 1500ms; }
+  .home .dir li:nth-child(4) { animation-delay: 1580ms; }
+  .home .dir li:nth-child(5) { animation-delay: 1660ms; }
   html { scroll-behavior: smooth; }
 }

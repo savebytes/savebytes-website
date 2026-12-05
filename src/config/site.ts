@@ -3,7 +3,7 @@ export const site = {
   name: 'SaveBytes',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://savebytes.in',
   locale: 'en_IN',
-  tagline: 'Quiet software for busy places.',
+  tagline: 'We find the slow part of the day.',
   description: 'SaveBytes builds focused software from Navi Mumbai, starting with patient records for clinics.',
   // Interim address. Swap for hello@savebytes.in once that mailbox exists (this is the only place to change).
   email: { address: 'ankit.singh4x@gmail.com', label: 'ankit.singh4x@gmail.com', href: 'mailto:ankit.singh4x@gmail.com' },

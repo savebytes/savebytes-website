@@ -1,6 +1,6 @@
 ---
 name: SaveBytes
-description: Quiet software for busy places. The company site, built as hospital signage.
+description: We find the slow part of the day. The company site, built as hospital signage.
 colors:
   savebytes-blue: "#2f5bff"
   savebytes-blue-press: "#2448e0"
