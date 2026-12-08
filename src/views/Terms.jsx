@@ -23,11 +23,12 @@ export default function Terms() {
   ];
 
   const paying = [
-    ['Plans', <>SaveBytes Health comes in three plans: Solo, Clinic and Centre. The current prices and what each plan includes are on the <Link href="/health/pricing">pricing page</Link>. Prices are before GST; if GST applies, it is shown on your bill.</>],
-    ['Billing', 'You can pay monthly, or for 3, 6 or 12 months at a time. Every plan is billed in advance, at the start of each month or term. Longer terms cost less per month, as shown on the pricing page.'],
-    ['Extra doctors', 'You can add a doctor beyond your plan’s limit for ₹599 a month on any plan.'],
+    ['Plans', <>SaveBytes Health comes in three plans: Solo, Clinic and Centre. The current prices and what each plan includes are on the <Link href="/health/pricing">pricing page</Link>. Each plan is priced per clinic location, with unlimited doctors and staff and every specialty. SaveBytes is not registered under GST, so no GST is added; if that changes, we will tell you before your next term, and a term you have already paid for never changes.</>],
+    ['Billing', 'You can pay monthly, or for 3, 6 or 12 months at a time. Every plan is billed in advance, at the start of each month or term. Longer terms cost less per month, as shown on the pricing page. You pay by UPI or bank transfer against our invoice.'],
+    ['Extra locations', 'Another location of the same clinic costs half its plan’s price and adds half the plan’s WhatsApp messages and storage, as shown on the pricing page. It is billed for the months left in your term.'],
+    ['Messages and storage', 'Each plan includes a number of automatic WhatsApp messages a month and an amount of storage. When the messages run out, automatic messages pause until your next billing date unless you buy a pack; sending by hand is never limited. If your files go over the storage, you have 30 days to add storage before new uploads stop. Nothing is ever deleted.'],
     ['Your price', 'Prices may change before general release, but the price you paid holds for the term you paid for. We will tell you before a new price applies to your next term.'],
-    ['Founding clinics', 'The first 10 clinics get the first month free, then ₹999 a month for 12 months, with room for up to 3 doctors. After that year, you move to the plan you need at its 12-month price, even if you pay monthly. In return, we ask for a short call once a month to tell us what to fix.'],
+    ['Founding clinics', 'The first 10 clinics get the first month free, then the Founding price shown on the pricing page for 12 months. After that year, you move to the plan you need at its 12-month price, even if you pay monthly. In return, we ask for a short call once a month to tell us what to fix.'],
     ['Free first month', 'The founding free month needs no card. You will not be charged unless you decide to continue after it.'],
   ];
 

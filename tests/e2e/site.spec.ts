@@ -61,6 +61,12 @@ test.describe('the rebuilt site', () => {
     expect(await prices()).toEqual(['₹1,499', '₹3,499', '₹6,499']);
     await page.getByRole('radio', { name: '3 months' }).check();
     expect(await prices()).toEqual(['₹1,399', '₹3,299', '₹6,099']);
+    // CORE-15: charged per location, so each plan shows its messages, storage and extra location, never people
+    const rows = page.locator('.plan').first().locator('.plan-limits dt');
+    expect(await rows.allInnerTexts()).toEqual(['WhatsApp messages', 'Storage', 'Each extra location']);
+    await expect(page.locator('.plan').first().locator('.plan-limits dd').last()).toHaveText('₹700 a month');
+    await expect(page.getByText('not registered under GST', { exact: false }).first()).toBeVisible();
+    await expect(page.getByText(/founding places left/)).toBeVisible();
     await page.getByRole('link', { name: 'Ask for a founding place' }).click();
     await expect(page).toHaveURL(/\/contact\?topic=founding/);
     await expect(page.getByLabel(/Message/)).toHaveValue('I would like a founding place for my clinic.');

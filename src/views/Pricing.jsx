@@ -3,23 +3,28 @@ import React from 'react';
 import Link from 'next/link';
 
 const inr = (n) => '₹' + n.toLocaleString('en-IN');
+const count = (n) => n.toLocaleString('en-IN');
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (all, k) => (k in values ? values[k] : all));
 
 /**
- * A product's pricing page, drawn entirely from its registry entry (product.pricing).
+ * A product's pricing page. The wording comes from its registry entry (product.pricing); the plans, prices and
+ * allowances come from the platform when the site is built (plans, see src/products/plans.js). Nothing is typed here.
  * The term switch is a radio group; plans sit on the ground as columns (they are not links, so not panels).
  */
-export default function Pricing({ product: p }) {
+export default function Pricing({ product: p, plans }) {
   const pr = p.pricing;
   const [termId, setTermId] = React.useState(pr.defaultTerm);
   const term = pr.terms.find((t) => t.id === termId);
+  const shown = pr.shown.map((id) => plans.find((pl) => pl.id === id)).filter(Boolean);
+  const founding = plans.find((pl) => pl.id === 'founding');
 
-  const billed = (plan) => {
-    if (term.months === 1) return 'a month, billed monthly';
-    const total = term.months === 12 && plan.year ? plan.year : plan.price[term.id] * term.months;
-    return `a month, ${inr(total)} billed every ${term.months} months`;
+  const billed = (prices) => {
+    if (term.months === 1) return `${pr.perLocation}, billed monthly`;
+    const total = term.months === 12 ? prices.year : prices[term.id] * term.months;
+    return `${pr.perLocation}, ${inr(total)} billed every ${term.months} months`;
   };
 
-  // The plans and the questions, for search engines. Monthly prices; GST is not included.
+  // The plans and the questions, for search engines. Monthly prices; no GST is added.
   const ld = [
     {
       '@context': 'https://schema.org',
@@ -27,7 +32,7 @@ export default function Pricing({ product: p }) {
       name: p.name,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web, Android, iOS',
-      offers: pr.plans.map((pl) => ({ '@type': 'Offer', name: pl.name, description: pl.for, price: pl.price.m1, priceCurrency: 'INR' })),
+      offers: shown.map((pl) => ({ '@type': 'Offer', name: pl.name, description: pl.tagline || pl.name, price: pl.prices.m1, priceCurrency: 'INR' })),
     },
     {
       '@context': 'https://schema.org',
@@ -60,18 +65,21 @@ export default function Pricing({ product: p }) {
         ))}
 
         <ul className="plans" aria-live="polite">
-          {pr.plans.map((pl) => (
+          {shown.map((pl) => (
             <li key={pl.id} className="plan">
               <h2 className="plan-name">{pl.name}</h2>
-              <p className="plan-for">{pl.for}</p>
-              <p className="plan-price"><b>{inr(pl.price[term.id])}</b><span>{billed(pl)}</span></p>
+              {pl.tagline && <p className="plan-for">{pl.tagline}</p>}
+              <p className="plan-price"><b>{inr(pl.prices[term.id])}</b><span>{billed(pl.prices)}</span></p>
               <dl className="plan-limits">
-                {pl.limits.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                <div><dt>{pr.rows.messages}</dt><dd>{count(pl.messagesPerMonth)} a month</dd></div>
+                <div><dt>{pr.rows.storage}</dt><dd>{pl.storageGb} GB</dd></div>
+                {pl.extraLocation && <div><dt>{pr.rows.extra}</dt><dd>{inr(pl.extraLocation[term.id])} a month</dd></div>}
               </dl>
             </li>
           ))}
         </ul>
         <p className="plans-extra">{pr.extra}</p>
+        <p className="plans-extra">{pr.gst}</p>
       </section>
 
       <section className="block" aria-labelledby="includes">
@@ -79,13 +87,20 @@ export default function Pricing({ product: p }) {
         <ul className="soon also">{pr.includes.items.map((s) => <li key={s}>{s}</li>)}</ul>
       </section>
 
-      <section className="block" aria-labelledby="founding">
-        <h2 id="founding" className="t-head">{pr.founding.title}</h2>
-        <div className="stack">
-          <ul className="plain">{pr.founding.lines.map((s) => <li key={s}>{s}</li>)}</ul>
-          <Link href="/contact?topic=founding" className="act">{pr.founding.action}</Link>
-        </div>
-      </section>
+      {founding && (
+        <section className="block" aria-labelledby="founding">
+          <h2 id="founding" className="t-head">{pr.founding.title}</h2>
+          <div className="stack">
+            <ul className="plain">
+              {pr.founding.lines.map((s) => (
+                <li key={s}>{fill(s, { price: inr(founding.prices.m1), messages: count(founding.messagesPerMonth), storage: `${founding.storageGb} GB` })}</li>
+              ))}
+              {founding.placesLeft != null && <li>{fill(pr.founding.places, { places: founding.placesLeft })}</li>}
+            </ul>
+            <Link href="/contact?topic=founding" className="act">{pr.founding.action}</Link>
+          </div>
+        </section>
+      )}
 
       <section className="block" aria-labelledby="faq">
         <h2 id="faq" className="t-head">{pr.faq.title}</h2>

@@ -5,25 +5,27 @@ import { SCREENS } from '../products/screens';
 import { site } from '../config/site';
 
 /** The product for search engines: what it is, where it runs, and its price range when it has one. */
-const productLd = (p) => {
+const productLd = (p, plans) => {
   const ld = {
     '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: p.name, description: p.meta.description,
     url: site.url + '/' + p.slug, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Clinic management and EMR',
     operatingSystem: 'Web, Android, iOS', inLanguage: 'en-IN', publisher: { '@type': 'Organization', name: site.name, url: site.url },
   };
-  if (p.pricing) {
-    const all = p.pricing.plans.flatMap((pl) => Object.values(pl.price));
-    ld.offers = { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: p.pricing.plans.length, url: site.url + '/' + p.slug + '/pricing' };
+  // the main plans' monthly prices on every term (the 12-month total is not a monthly price)
+  const main = p.pricing ? plans.filter((pl) => p.pricing.shown.includes(pl.id)) : [];
+  if (main.length) {
+    const all = main.flatMap((pl) => [pl.prices.m1, pl.prices.m3, pl.prices.m6, pl.prices.m12]);
+    ld.offers = { '@type': 'AggregateOffer', priceCurrency: 'INR', lowPrice: Math.min(...all), highPrice: Math.max(...all), offerCount: main.length, url: site.url + '/' + p.slug + '/pricing' };
   }
   return JSON.stringify(ld).replace(/</g, '\\u003c');
 };
 
 /** The standard product page. Every product uses it; a product leaves out blocks it has nothing for. */
-export default function Product({ product: p }) {
+export default function Product({ product: p, plans = [] }) {
   const Picture = p.picture ? SCREENS[p.picture] : null;
   return (
     <div className="frame product">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productLd(p) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: productLd(p, plans) }} />
       <section className="lede" aria-labelledby="product-title">
         <h1 id="product-title" className="t-display">{p.name}</h1>
         <p className="t-lead">{p.line}</p>
