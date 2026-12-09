@@ -10,7 +10,7 @@ npm run dev        # http://localhost:3000
 npm run build      # static site in out/
 npm run typecheck && npm run lint
 npm run test:e2e   # needs a build first; set CHROMIUM_PATH if Playwright's browser isn't installed
-```
+``` 
 
 Deploy the `out/` folder to any static host (Vercel, Netlify, Cloudflare Pages, GitHub Pages).
 
