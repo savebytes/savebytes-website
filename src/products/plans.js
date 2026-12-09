@@ -3,7 +3,7 @@
  * database is the one place prices live; this site keeps no copy. If the plans cannot be read, the build stops,
  * so a page with no prices (or old ones) is never published.
  *
- *   PLATFORM_API_URL   the Platform API, e.g. https://api.dev.savebytes.in (set in .env.production)
+ *   PLATFORM_API_URL   the Platform API, e.g. https://api.savebytes.in (set in .env.production)
  *
  * Shape returned by GET /public/plans:
  *   { currency: 'INR', plans: [{ id, name, tagline, prices: { m1, m3, m6, m12, year }, messagesPerMonth, storageGb,
