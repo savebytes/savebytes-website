@@ -2,8 +2,8 @@
 import React from 'react';
 
 /* The field behind the statement: a working day drawn as lines.
-   They run tangled on the left, pass through the slow part, and come out
-   straight and evenly spaced on the right. Ink on white, nothing else.
+   Every line has its own swing, wavelength, drift and weight: tangled on
+   the left, calmer on the right, never quite alike. Ink only.
    ~2 KB, no dependencies. Draws one still frame when motion is not wanted,
    and stops entirely when the hero is scrolled away. */
 export default function Field() {
@@ -28,30 +28,48 @@ export default function Field() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
+    // Each line gets its own character, fixed per row so it never jumps:
+    // how far it swings, how long its waves are, how fast it drifts, how dark it is.
+    const rand = (n) => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+    const lineOf = (i) => ({
+      amp: 0.35 + rand(i) * 1.45,             // 0.35 to 1.8 gaps
+      f1: 0.006 + rand(i + 0.3) * 0.016,       // long swells to short ripples
+      f2: 0.018 + rand(i + 0.6) * 0.03,
+      v1: 0.25 + rand(i + 0.9) * 0.7,          // drift speed
+      v2: -(0.3 + rand(i + 1.2) * 0.8),        // a second wave running the other way
+      mix: 0.2 + rand(i + 1.5) * 0.6,          // how much ripple rides on the swell
+      ph: rand(i + 1.8) * Math.PI * 2,
+      breathe: 0.15 + rand(i + 2.1) * 0.35,    // slow rise and fall of the swing
+      dy: (rand(i + 2.4) - 0.5) * 0.5,         // uneven spacing
+      alpha: 0.1 + rand(i + 2.7) * 0.16,
+      width: rand(i + 3) > 0.78 ? 1.4 : rand(i + 3.3) > 0.5 ? 1 : 0.75,
+    });
+
     const draw = () => {
       ctx.clearRect(0, 0, w, h);
-      const rows = Math.max(12, Math.min(30, Math.round(h / 26)));
+      const rows = Math.max(12, Math.min(32, Math.round(h / 24)));
       const gap = h / (rows + 1);
-      const step = w < 640 ? 10 : 7;
+      const step = w < 640 ? 10 : 6;
 
       for (let i = 0; i < rows; i++) {
-        const base = gap * (i + 1);
+        const L = lineOf(i);
+        const base = gap * (i + 1 + L.dy);
+        const amp = L.amp * (1 - L.breathe + L.breathe * Math.sin(t * 0.35 + L.ph));
         ctx.beginPath();
         for (let x = 0; x <= w; x += step) {
           const u = x / w;
-          // The slow part swells just right of the text, then combs out flat.
-          const swell = Math.exp(-((u - 0.58) ** 2) / 0.038);
-          const settle = Math.min(1, Math.max(0, (0.94 - u) / 0.26));
-          const env = swell * settle;
-          const tangle =
-            Math.sin(x * 0.0135 + i * 0.85 + t * 0.45) * 1.15 +
-            Math.sin(x * 0.0295 - i * 0.6 + t * 0.78) * 0.55 +
-            Math.cos(x * 0.0071 + i * 1.7 - t * 0.3) * 0.8;
-          const y = base + tangle * env * gap;
+          // Tangled on the left, calmer (but never still) on the right;
+          // the middle sits under the words and is masked away.
+          const env = 0.4 + 0.6 * (1 - Math.min(1, Math.max(0, (u - 0.2) / 0.6)));
+          const wave =
+            Math.sin(x * L.f1 + L.ph + t * L.v1) * (1 - L.mix) +
+            Math.sin(x * L.f2 - L.ph * 1.7 + t * L.v2) * L.mix +
+            Math.cos(x * 0.0043 + i * 0.9 - t * 0.2) * 0.35;
+          const y = base + wave * amp * env * gap;
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(17, 19, 21, ${0.17 + (i % 3) * 0.03})`;
-        ctx.lineWidth = 1;
+        ctx.strokeStyle = `rgba(17, 19, 21, ${L.alpha})`;
+        ctx.lineWidth = L.width;
         ctx.stroke();
       }
     };

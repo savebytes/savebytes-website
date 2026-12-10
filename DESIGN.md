@@ -167,7 +167,9 @@ Self-hosted as a single variable woff2 (public/fonts/AtkinsonHyperlegibleNext-la
 
 A single centred frame, max 1280px wide, with fluid gutters (clamp 20px to 64px). The header is sticky at 72px on the ground with no border or shadow.
 
-Every page opens with the **lede**: a left-aligned column of display heading, lead line and, where the page has one, the action; padding clamp 56px to 136px above. On the home page at 1100px wide and 640px tall or more, the opening fills the first screen and the directory sits at its bottom edge.
+Every page opens with the **lede**: a left-aligned column of display heading, lead line and, where the page has one, the action; padding clamp 56px to 136px above.
+
+The home page is the one exception: its **opening** is centred (requested by the owner on 10 Dec 2026 from a reference). The statement, lead and actions (the blue "See SaveBytes Health" and a plain "Get in touch" link) sit on a full-width tone-step band, with the field drawn at the band's sides only. Below them the **stage**: SaveBytes Health's day screen (fictional clinic) rising out of the band's bottom edge, max 1040px, with three flat notes on its edges (prescription signed, next token, and the friction board). The window and notes keep the product's own look (white, hairline borders, 12px corners, tabular figures). On phones the window drops its sidebar and chart, and the friction note sits under it. The directory follows.
 
 The **directory** is an auto-fit grid of panels (minimum 340px each, 8px gaps): three across on desktop, one per row from 760px to 1099px and on phones.
 
@@ -229,7 +231,7 @@ A product's pricing page (`/<slug>/pricing`) is drawn from its registry entry. A
 "Also there" and "Every plan includes" use the coming-soon dot list at body size, weight 500, in secondary ink: a subtle line of what else is in the product, never cards.
 
 ### Logo
-The SaveBytes logo (split byte mark on its 48-unit grid and the wordmark) is used unchanged and never animated. Tones: brand (blue mark, ink word), health (blue and teal halves with "Health" after the name), white (on the footer).
+The SaveBytes logo (split byte mark on its 48-unit grid and the wordmark) is used unchanged and never animated, except in the splash (below). Tones: brand (blue mark, ink word), health (blue and teal halves with "Health" after the name), white (on the footer).
 
 ### Page weight
 The footer states the page's real weight ("This page weighs N KB."). It is computed at build time by scripts/page-weights.mjs, which sums each exported page's HTML and every script, stylesheet, font and image it references (text compressed with gzip, binaries at their size) into out/page-weights.json. The footer reads that file; it is never typed by hand.
@@ -241,8 +243,11 @@ The one picture on a product page, a component named in the product's registry e
 - **A new product** is one new entry in src/products/index.js plus a four-line page file at app/(marketing)/<slug>/page.jsx (copy app/(marketing)/health/page.jsx and change the slug). The entry gives it its home directory row, its header and footer nav link and its sitemap entry; the page renders the standard product template (lede with action, optional picture, its sections in order, coming soon, close). A section is a list of facts, plain lines or the quiet dot line; a fact may carry a stage tag (Pilot, Draft): small secondary-ink text in a 1px hairline pill beside the term, the only outlined element outside forms. A product leaves out any block it has nothing for.
 - **Writing** stays hidden until the first post is added to src/writing/index.js. With one post, the Writing directory row, nav link, /writing index (panels, newest first) and post pages appear, and the sitemap includes them.
 
+### Splash
+**The Splash Rule.** Once per visit (sessionStorage), the first page opens on a white splash holding only the byte mark (72px). The mark fades up with a 6px lift (760ms), the cut is drawn slowly through it from top to bottom (820ms, ease-in-out), it rests, then eases 3.5% larger as the splash fades at 1.34s. No name, no loader. It is the only place the logo moves, and it ends on the exact logo. It never takes clicks, is skipped with reduced motion or once seen, and plays and fades by CSS alone without JS. Requested by the owner on 10 Dec 2026. Page motion waits for it through `--intro` (1.5s, 0 when there is no splash).
+
 ### Motion
-One authored moment: the opening settles in (opacity and 14px rise over 900ms, ease cubic-bezier(0.16, 1, 0.3, 1), staggered 80ms), followed by the directory rows and the picture. Only with no reduced-motion preference. Hovers use 160 to 240ms on the same ease.
+On the home page, after the splash: the statement flips in, the lead and actions settle, the band fades in, then the product window rises out of it and lays flat (1.5s), its week bars grow and its counts run up from zero, and the three notes land on its edges one by one. Where the browser ties animation to scroll, the notes drift up slightly faster than the window. Elsewhere, one authored moment: the opening settles in (opacity and 14px rise over 900ms, ease cubic-bezier(0.16, 1, 0.3, 1), staggered 80ms), followed by the directory rows and the picture. All of it only with no reduced-motion preference; with it, everything is shown still and complete. Hovers use 160 to 240ms on the same ease.
 
 ## Do's and Don'ts
 
@@ -260,5 +265,5 @@ One authored moment: the opening settles in (opacity and 14px rise over 900ms, e
 - **Don't** build icon cards or rows of feature cards.
 - **Don't** put more than one picture on a page.
 - **Don't** put non-interactive content in a panel.
-- **Don't** alter, recolour or animate the logo.
+- **Don't** alter, recolour or animate the logo (the splash is the one exception).
 - **Don't** add a dark theme.

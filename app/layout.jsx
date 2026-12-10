@@ -2,6 +2,7 @@ import './site.css';
 import Script from 'next/script';
 import Header from '../src/site/Header';
 import Footer from '../src/site/Footer';
+import Splash, { splashScript } from '../src/site/Splash';
 import { site } from '../src/config/site';
 import { pageMetadata } from '../src/config/routes';
 import { analyticsConfig } from '../src/lib/analytics';
@@ -37,12 +38,14 @@ export const viewport ={ themeColor: '#ffffff', colorScheme: 'light' };
 export default function RootLayout({ children }) {
   const { provider, src, siteId } = analyticsConfig;
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: splashScript }} />
         <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
+        <Splash />
         <a href="#main" className="skip">Skip to content</a>
         <Header />
         <main id="main">{children}</main>

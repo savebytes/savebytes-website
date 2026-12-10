@@ -1,6 +1,7 @@
 import React from 'react';
 import Directory from '../site/Directory';
-import Friction from '../site/Friction';
+import Link from 'next/link';
+import HeroStage from '../site/HeroStage';
 import Field from '../site/Field';
 import { PRODUCTS } from '../products/index.js';
 import { hasWriting } from '../writing/index.js';
@@ -36,14 +37,20 @@ export default function Home() {
   return (
     <>
       <section className="opening" aria-labelledby="home-title">
-        <Field />
+        <div className="opening-band" aria-hidden="true"><Field /></div>
         <div className="frame opening-in">
           <p className="eyebrow small">A software company in Navi Mumbai</p>
           <h1 id="home-title" className="t-display board">
             <Board lines={['We find the slow', 'part of the day.']} />
           </h1>
           <p className="t-lead">Then we build it away. SaveBytes makes focused software for problems we have watched happen, starting with patient records for clinics.</p>
-          <Friction />
+          <div className="opening-act">
+            <Link href="/health" className="act">See SaveBytes Health</Link>
+            <Link href="/contact" className="close-link">Get in touch</Link>
+          </div>
+        </div>
+        <div className="frame">
+          <HeroStage />
         </div>
       </section>
       <div className="frame home">

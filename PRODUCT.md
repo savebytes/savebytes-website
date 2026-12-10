@@ -38,7 +38,7 @@ SaveBytes builds focused software that wastes nothing: fewer steps, less waiting
 
 ## Brand Commitments
 
-- The SaveBytes logo (split byte mark and wordmark) is used exactly as it is and is never animated.
+- The SaveBytes logo (split byte mark and wordmark) is used exactly as it is and is never animated, except in the once-per-visit splash, which builds the mark and ends on the exact logo.
 - Footer wording and the full-width "SaveBytes" name in the footer are kept.
 - About, Contact and Privacy wording are kept.
 - Home headline: "We find the slow part of the day." The home opening is a full-height stage: the statement, one plain line, and the "what we take out of the day" board, over an ink line field drawn on a canvas (not shown on phones).
