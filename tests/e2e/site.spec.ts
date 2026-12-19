@@ -1,98 +1,77 @@
 import { test, expect } from '@playwright/test';
 
-const pages = ['/', '/health', '/health/pricing', '/about', '/contact', '/privacy', '/terms', '/writing', '/writing/the-3-minute-opd'];
+// The built site (npm run build, then out/ served on 4010), with content from the Platform API it was built against.
 
-test.describe('the rebuilt site', () => {
-  test('home says who SaveBytes is and lists the products and pages', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('We find the slow part of the day.');
-    const dir = page.getByRole('list', { name: 'Where to go' });
-    await expect(dir.getByRole('link', { name: /SaveBytes Health/ })).toHaveAttribute('href', '/health');
-    await expect(dir.getByRole('link', { name: /Writing/ })).toHaveAttribute('href', '/writing');
-    await expect(dir.getByRole('link', { name: /About SaveBytes/ })).toHaveAttribute('href', '/about');
-    await expect(dir.getByRole('link', { name: /Get in touch/ })).toHaveAttribute('href', '/contact');
-  });
+const PAGES: [string, string][] = [
+  ['/', 'We build the systems businesses run on.'],
+  ['/products', 'One focused system for each line of work.'],
+  ['/writing', 'Writing'],
+  ['/changelog', 'Changelog'],
+  ['/launches', 'Launches'],
+  ['/about', 'About'],
+  ['/contact', 'Contact'],
+  ['/privacy', 'Privacy'],
+  ['/terms', 'Terms'],
+];
 
-  test('the product page follows the standard blocks and reveals no dates', async ({ page }) => {
-    await page.goto('/health', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('SaveBytes Health');
-    await expect(page.getByText('Version 1 is ready.')).toBeVisible();
-    for (const h of ['What it does', 'Coming soon', 'Your records stay yours']) await expect(page.getByRole('heading', { name: h })).toBeVisible();
-    for (const s of ['ABDM', 'Laboratory', 'Pharmacy', 'Patient app']) await expect(page.locator('.soon').getByText(s, { exact: true })).toBeVisible();
-    await expect(page.locator('main')).not.toContainText(/\b20\d\d\b|quarter|Q[1-4]\b/);
-    expect(await page.locator('main figure, main img').count()).toBeLessThanOrEqual(1);
+for (const [path, heading] of PAGES) {
+  test(`${path} opens with its heading and no errors`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(path);
+    await expect(page.locator('main h1').first()).toContainText(heading);
+    await expect(page.locator('footer')).toBeVisible();
+    expect(errors).toEqual([]);
   });
+}
 
-  test('platform, security and roadmap are not linked while they are not public', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    for (const p of ['/platform', '/security', '/roadmap']) expect(await page.locator(`a[href="${p}"]`).count(), p).toBe(0);
-    expect(await page.locator('a[href="/writing"]').count()).toBeGreaterThanOrEqual(1);
-  });
+test('Health shows the plans read from the API, and /health/pricing opens at them', async ({ page }) => {
+  await page.goto('/health/pricing');
+  await expect(page.locator('#pricing')).toBeInViewport();
+  await expect(page.locator('.pg-plan h3').first()).toBeVisible();
+  await expect(page.locator('.pg-price b').first()).toContainText('₹');
+  await page.getByRole('radio', { name: 'Monthly' }).check();
+  await expect(page.locator('.pg-price span').first()).toContainText('billed monthly');
+});
 
-  test('writing section displays the first article', async ({ page }) => {
-    await page.goto('/writing', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing.');
-    await expect(page.getByText('The 3-minute OPD')).toBeVisible();
-    await page.getByRole('link', { name: /The 3-minute OPD/ }).click();
-    await expect(page).toHaveURL('/writing/the-3-minute-opd');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('The 3-minute OPD');
-  });
+test('Writing lists the articles and each opens with its own page', async ({ page }) => {
+  await page.goto('/writing');
+  const first = page.locator('a.pg-post').first();
+  const title = (await first.locator('.pg-post__title').textContent())!.trim();
+  await first.click();
+  await expect(page).toHaveURL(/\/(writing|launches)\/[a-z0-9-]+$/);
+  await expect(page.locator('h1')).toContainText(title.replace(/\.$/, ''));
+});
 
-  test('blue appears only on the logo and the one action', async ({ page }) => {
-    for (const path of pages) {
-      await page.goto(path, { waitUntil: 'networkidle' });
-      const blue = await page.evaluate(() =>
-        [...document.querySelectorAll('main *, header *')].filter((el) => {
-          const s = getComputedStyle(el);
-          return [s.backgroundColor, s.color].some((c) => c === 'rgb(47, 91, 255)') && !el.closest('svg');
-        }).filter((el) => (el as HTMLElement).offsetParent !== null).length,
-      );
-      expect(blue, path).toBeLessThanOrEqual(3); // header action, the page's action, and its closing repeat
-    }
-  });
+test('the latest launch has its own page', async ({ page }) => {
+  await page.goto('/launches');
+  await page.locator('a.sb-pcard').first().click();
+  await expect(page).toHaveURL(/\/launches\/[a-z0-9-]+$/);
+  await expect(page.locator('.sb-launch h1')).toBeVisible();
+});
 
-  test('pricing: the term switch changes every price and only Pricing is current', async ({ page }) => {
-    await page.goto('/health/pricing', { waitUntil: 'networkidle' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Simple pricing.');
-    await expect(page.locator('header .top-nav a[aria-current="page"]')).toHaveText('Pricing');
-    const prices = () => page.locator('.plan-price b').allInnerTexts();
-    expect(await prices()).toEqual(['₹1,249', '₹2,916', '₹5,416']);
-    await page.getByRole('radio', { name: 'Monthly' }).check();
-    expect(await prices()).toEqual(['₹1,499', '₹3,499', '₹6,499']);
-    await page.getByRole('radio', { name: '3 months' }).check();
-    expect(await prices()).toEqual(['₹1,399', '₹3,299', '₹6,099']);
-    // CORE-15: charged per location, so each plan shows its messages, storage and extra location, never people
-    const rows = page.locator('.plan').first().locator('.plan-limits dt');
-    expect(await rows.allInnerTexts()).toEqual(['WhatsApp messages', 'Storage', 'Each extra location']);
-    await expect(page.locator('.plan').first().locator('.plan-limits dd').last()).toHaveText('₹700 a month');
-    await expect(page.getByText('not registered under GST', { exact: false }).first()).toBeVisible();
-    await expect(page.getByText(/founding places left/)).toBeVisible();
-    await page.getByRole('link', { name: 'Ask for a founding place' }).click();
-    await expect(page).toHaveURL(/\/contact\?topic=founding/);
-    await expect(page.getByLabel(/Message/)).toHaveValue('I would like a founding place for my clinic.');
-  });
+test('no link on any page still points at an old #route', async ({ page }) => {
+  for (const [path] of PAGES) {
+    await page.goto(path);
+    const old = await page.locator('a[href^="#"]:not([data-in-page])').count();
+    expect(old, path).toBe(0);
+  }
+});
 
-  test('light only: no theme toggle and no gradients except the footer name', async ({ page }) => {
-    for (const path of pages) {
-      await page.goto(path, { waitUntil: 'networkidle' });
-      await expect(page.getByRole('button', { name: /theme/i })).toHaveCount(0);
-      const grads = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((el) => !el.classList.contains('foot-name')).map((el) => getComputedStyle(el).backgroundImage).filter((bg) => /gradient/.test(bg)));
-      expect(grads, path).toEqual([]);
-    }
-  });
+test('the contact form opens WhatsApp with the message', async ({ page, context }) => {
+  await page.goto('/contact');
+  await page.route('**/public/enquiries', (r) => r.fulfill({ status: 200, body: '{"ok":true}' }));
+  // WhatsApp itself is not opened: the test only checks where the new tab was sent.
+  await context.route(/wa\.me|whatsapp\.com/, (r) => r.fulfill({ status: 200, body: 'WhatsApp' }));
+  await page.getByLabel('Name').fill('Test Visitor');
+  await page.getByLabel('Phone or email').fill('visitor@example.test');
+  const opened = context.waitForEvent('page');
+  await page.getByRole('button', { name: 'Write it on WhatsApp' }).click();
+  expect((await opened).url()).toContain('wa.me');
+});
 
-  test('phone menu opens, lists the pages and closes with Escape', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 800 });
-    await page.goto('/', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: 'Menu' }).click();
-    for (const name of ['Health', 'Pricing', 'Writing', 'About', 'Get in touch']) await expect(page.locator('#menu').getByRole('link', { name })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('#menu')).toHaveCount(0);
-  });
-
-  test('the typeface is self-hosted and loads', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    const ok = await page.evaluate(async () => { await document.fonts.ready; return document.fonts.check('650 40px "Atkinson Hyperlegible Next"'); });
-    expect(ok).toBe(true);
-  });
+test('a missing page shows the not-found page', async ({ page }) => {
+  const res = await page.goto('/no-such-page');
+  expect(res!.status()).toBe(404);
+  await expect(page.getByText("This page isn't here")).toBeVisible();
 });

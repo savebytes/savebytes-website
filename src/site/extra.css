@@ -1,0 +1,22 @@
+/* Pieces the design has no drawing for yet, because they come from the admin: uploaded covers and pictures,
+   bulleted lists, videos and YouTube. Made from the same tokens as site.css. */
+.pg-cover--photo { width: 100% !important; height: 100%; object-fit: cover; }
+.pg-post__cover:has(.pg-cover--photo), .pg-art__cover:has(.pg-cover--photo) { overflow: hidden; }
+.pg-art__cover .pg-cover--photo { aspect-ratio: 16 / 9; border-radius: var(--radius-lg); }
+.pg-log__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.pg-art__body ul { margin: 0 0 calc(var(--space-5) * var(--ui-scale, 1)); padding: 0; list-style: none; display: grid; gap: calc(var(--space-3) * var(--ui-scale, 1)); }
+.pg-art__body ul > li { counter-increment: none; padding-left: calc(var(--space-6) * var(--ui-scale, 1)); }
+.pg-art__body ul > li::before { content: ""; position: absolute; left: calc(6px * var(--ui-scale, 1)); top: calc(13px * var(--ui-scale, 1)); width: 6px; height: 6px; border: 0; border-radius: 50%; background: var(--color-brand); }
+
+.pg-art__fig { margin: calc(var(--space-8) * var(--ui-scale, 1)) 0; }
+.pg-art__fig img, .pg-art__fig video, .pg-yt { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface-subtle); }
+.pg-art__fig figcaption { margin-top: calc(var(--space-3) * var(--ui-scale, 1)); color: var(--color-text-secondary); font: 400 max(12px, calc(14px * var(--ui-scale, 1)))/1.5 var(--font-sans); }
+.pg-yt { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.pg-yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pg-yt__play { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-2); width: 100%; border: 0; background: none; color: var(--color-text); font: 500 max(12px, calc(16px * var(--ui-scale, 1)))/1.4 var(--font-sans); cursor: pointer; }
+.pg-yt__play svg circle { fill: var(--color-brand); }
+.pg-yt__play svg path { fill: #fff; }
+.pg-yt__play small { color: var(--color-text-secondary); font-size: max(12px, calc(13px * var(--ui-scale, 1))); font-weight: 400; }
+.pg-yt__play:hover svg circle { opacity: .9; }
+.pg-yt__play:focus-visible { outline: 2px solid var(--color-focus, var(--color-brand)); outline-offset: -4px; border-radius: var(--radius-lg); }

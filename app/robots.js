@@ -1,6 +1,6 @@
-import { site } from '../src/config/site';
+import { SITE_URL } from '../src/site/meta';
 
 export const dynamic = 'force-static';
 export default function robots() {
-  return { rules: { userAgent: '*', allow: '/' }, sitemap: site.url + '/sitemap.xml' };
+  return { rules: { userAgent: '*', allow: '/' }, sitemap: SITE_URL + '/sitemap.xml' };
 }
