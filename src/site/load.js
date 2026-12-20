@@ -71,6 +71,10 @@ export function loadSite() {
         read('/public/plans').then(checkPlans),
       ]);
       const [articles, changes, launches, legal] = lists;
+      // writing, the changelog and launches may be empty; the site is never published without its Privacy Policy and Terms
+      const missing = ['privacy', 'terms'].filter((slug) => !legal.some((d) => d.slug === slug));
+      if (missing.length)
+        throw new Error(`the platform has no published ${missing.join(' or ')} page: publish it in the Platform admin (Website), then rebuild`);
       return { articles, changes, launches, legal, plans };
     })();
     // a failed read is not kept, so the next page in a dev session tries again

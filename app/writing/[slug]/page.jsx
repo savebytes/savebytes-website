@@ -3,7 +3,9 @@ import { Article } from '../../../src/site/pages';
 import { loadSite } from '../../../src/site/load';
 import { meta } from '../../../src/site/meta';
 export const dynamicParams = false;
-export async function generateStaticParams() { const { articles } = await loadSite(); return articles.map((a) => ({ slug: a.slug })); }
+/* A static export needs at least one page here, so while nothing is published the list names one placeholder,
+   which renders the not-found page. */
+export async function generateStaticParams() { const { articles } = await loadSite(); return articles.length ? articles.map((a) => ({ slug: a.slug })) : [{ slug: 'none' }]; }
 const find = async (slug) => (await loadSite()).articles.find((a) => a.slug === slug);
 export async function generateMetadata({ params }) {
   const a = await find(params.slug);
