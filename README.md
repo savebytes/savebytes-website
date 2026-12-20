@@ -48,6 +48,6 @@ tests/e2e/           Playwright smoke tests (desktop + mobile)
 - **Server features (API routes, auth, a product app):** remove `output: 'export'` in `next.config.mjs` and add an `(app)` route group.
 - **Icons:** `src/components/ds/icons.js` is generated from `lucide-static`; add a name there to use a new icon.
 
-## Design
+## Design 
 
 Tokens and components come from the Claude Design export; the design guidance in `.claude/skills/impeccable` was applied for the polish pass. Keep colours and spacing on the tokens in `src/styles/ds/tokens`.
