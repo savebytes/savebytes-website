@@ -1129,6 +1129,11 @@ function makeSaveBytes() {
     var m = useState(false), menu = m[0], setMenu = m[1];
     var idRef = useRef(null); if (!idRef.current) idRef.current = "sb-pp" + (++panelSeq);
     var ref = useRef(null);
+    var closeRef = useRef(null);
+    function clearClose() { if (closeRef.current) { clearTimeout(closeRef.current); closeRef.current = null; } }
+    function openDrop() { clearClose(); setOpen(true); }
+    function scheduleClose() { clearClose(); closeRef.current = setTimeout(function () { setOpen(false); }, 120); }
+    useEffect(function () { return clearClose; }, []);
     useEffect(function () {
       if (!open) return;
       function onKey(e) { if (e.key === "Escape") setOpen(false); }
@@ -1139,13 +1144,32 @@ function makeSaveBytes() {
     var links = p.links || [{ label: "Pricing", href: "/health/pricing" }, { label: "Writing", href: "/writing" }, { label: "About", href: "/about" }];
     var groups = p.products === false ? null : (p.products || SITE_PRODUCTS);
     var cta = h(Button, { variant: "primary", iconRight: p.ctaIcon }, p.cta || "Get in touch");
-    return h("header", { ref: ref, className: cx("sb-siteheader sb-glass", open && "is-open"), "data-flavour": "consumer" },
+    return h("header", {
+      ref: ref,
+      className: cx("sb-siteheader sb-glass", open && "is-open"),
+      "data-flavour": "consumer",
+      onPointerEnter: function (e) { if (e.pointerType === "mouse") clearClose(); },
+      onPointerLeave: function (e) { if (e.pointerType === "mouse" && open) scheduleClose(); }
+    },
       h("div", { className: "sb-container sb-siteheader__in" },
         p.logo || h(Logo, { name: p.name || "SaveBytes" }),
         h("nav", { "aria-label": "Site", className: "sb-siteheader__nav" },
-          groups ? h("button", { type: "button", className: "sb-siteheader__menu", "aria-expanded": open ? "true" : "false", "aria-controls": idRef.current, onClick: function () { setOpen(!open); } },
+          groups ? h("button", {
+            type: "button",
+            className: "sb-siteheader__menu",
+            "aria-expanded": open ? "true" : "false",
+            "aria-controls": idRef.current,
+            onPointerEnter: function (e) { if (e.pointerType === "mouse") openDrop(); },
+            onClick: function () { clearClose(); setOpen(!open); }
+          },
             p.productsLabel || "Products", h(Icon, { name: "chevronDown", size: 16, className: "sb-siteheader__chev" })) : null,
-          links.map(function (l) { return h("a", { key: l.label, href: l.href || "#" }, l.label); })),
+          links.map(function (l) {
+            return h("a", {
+              key: l.label,
+              href: l.href || "#",
+              onPointerEnter: function (e) { if (e.pointerType === "mouse" && open) setOpen(false); }
+            }, l.label);
+          })),
         h("div", { className: "sb-siteheader__end" },
           p.signIn ? h(Button, { variant: "quiet" }, p.signIn) : null,
           h("span", { className: "sb-siteheader__cta" }, cta),
@@ -1347,7 +1371,7 @@ function makeSaveBytes() {
   function Mark(p) {
     var idState = useState(function () { markSeq += 1; return "sbm" + markSeq; }), id = idState[0];
     var size = p.size || 28;
-    return h("svg", { viewBox: "0 0 48 48", width: size, height: size, "aria-hidden": p.label ? undefined : "true", role: p.label ? "img" : undefined, "aria-label": p.label, focusable: "false", className: cx("sb-mark", p.className), style: { display: "block", flex: "none" } },
+    return h("svg", { viewBox: "-1 -1 50 50", width: size, height: size, "aria-hidden": p.label ? undefined : "true", role: p.label ? "img" : undefined, "aria-label": p.label, focusable: "false", className: cx("sb-mark", p.className), style: { display: "block", flex: "none" } },
       h("defs", null,
         h("clipPath", { id: id + "c" }, h("rect", { width: 48, height: 48, rx: 16 })),
         h("mask", { id: id + "m", maskUnits: "userSpaceOnUse", x: -8, y: -8, width: 64, height: 64 },

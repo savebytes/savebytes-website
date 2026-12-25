@@ -75,3 +75,25 @@ test('a missing page shows the not-found page', async ({ page }) => {
   expect(res!.status()).toBe(404);
   await expect(page.getByText("This page isn't here")).toBeVisible();
 });
+
+test('Health workflow step 3 switches the step without opening WhatsApp', async ({ page, context }) => {
+  await page.goto('/health');
+  let popupOpened = false;
+  context.on('page', () => { popupOpened = true; });
+  const step3 = page.locator('.pg-step', { hasText: 'Send the prescription' });
+  await step3.click();
+  await expect(step3).toHaveAttribute('aria-pressed', 'true');
+  await page.waitForTimeout(200);
+  expect(popupOpened).toBe(false);
+});
+
+test('hovering over Products in the header opens the dropdown automatically', async ({ page, viewport }) => {
+  test.skip((viewport?.width ?? 1280) <= 720, 'desktop header hover only');
+  await page.goto('/');
+  const productsBtn = page.locator('.sb-siteheader__menu');
+  await productsBtn.hover();
+  await expect(productsBtn).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.sb-siteheader__drop')).toBeVisible();
+  await page.mouse.move(10, 400);
+  await expect(page.locator('.sb-siteheader__drop')).toBeHidden();
+});
