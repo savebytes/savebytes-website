@@ -9,6 +9,7 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
+    "content:save": "node scripts/save-content.mjs",
     "og": "node scripts/og-image.mjs"
   },
   "dependencies": {

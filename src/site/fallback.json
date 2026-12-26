@@ -1,0 +1,923 @@
+{
+  "savedOn": "2026-12-26",
+  "articles": [
+    {
+      "slug": "the-detail-inside-the-line",
+      "title": "The detail inside the line",
+      "date": "2026-12-01",
+      "updatedAt": "2026-12-18T21:09:28.373Z",
+      "readMinutes": 5,
+      "data": {
+        "body": [
+          {
+            "text": "Read the feature list of almost any clinic software in India and you will find the same words. Appointments. Prescriptions. Billing. Reports. Multi-branch. The lists are long, and they look alike, because they describe the same day: a patient arrives, a doctor sees them, someone takes the money.",
+            "type": "p"
+          },
+          {
+            "text": "When we started building SaveBytes Health, we stopped reading those lists. A line on a feature page tells you that something exists. It does not tell you what happens at 7:40 in the evening, when the desk is closing, a mother wants a receipt for her son’s follow-up, and the doctor has already gone home.",
+            "type": "p"
+          },
+          {
+            "text": "So we chose to compete somewhere else: in the detail inside each line.",
+            "type": "p"
+          },
+          {
+            "text": "A bill that knows how clinics in India work",
+            "type": "h"
+          },
+          {
+            "text": "“Billing” is one word. In a real clinic it is a dozen small rules. A follow-up within a week is usually free, so the software should know that and not charge it twice. A family pays part in cash and part on UPI. A patient leaves an advance for a root canal that will take three sittings. A procedure is cancelled, and the money goes back with a credit note, not a deleted line.",
+            "type": "p"
+          },
+          {
+            "text": "Then there is GST. Most consultations are exempt, so the clinic issues a bill of supply. Some work is taxable and needs a tax invoice, with CGST and SGST, or IGST when the buyer is in another state. At night the drawer is counted against what the software says it should hold, and any difference gets a note. At the end of the month the CA wants one file, not a pile of screenshots.",
+            "type": "p"
+          },
+          {
+            "text": "All of that is in SaveBytes Health, and it prints on A4 or on the 80 mm receipt printer most front desks already have. Money is counted in whole paise underneath, so a bill always adds up. None of it is exciting. All of it is what makes an owner trust the number on the screen.",
+            "type": "p"
+          },
+          {
+            "text": "A pen, if you want one",
+            "type": "h"
+          },
+          {
+            "text": "Many good doctors still think with a pen. They draw an arrow from a symptom to a finding, underline the medicine that matters, write the dose in the margin. When software asks them to give that up, they quietly go back to the pad.",
+            "type": "p"
+          },
+          {
+            "text": "So in SaveBytes Health a doctor can write by hand on a tablet, on the clinic’s own letterhead, with the patient’s name and the date already on the page. The ink follows the pressure of the pen, and the palm resting on the glass is ignored. The page is saved on the visit as a PDF and sent to the patient like any prescription. The doctor keeps their way of thinking, and the clinic still has a record.",
+            "type": "p"
+          },
+          {
+            "text": "The clinic, in your pocket",
+            "type": "h"
+          },
+          {
+            "text": "A doctor is not always at the desk. They are at home answering a call, at a second clinic on Tuesdays, or in the car between the two.",
+            "type": "p"
+          },
+          {
+            "text": "The SaveBytes Health app opens the clinic full screen on the phone, with the clinic’s own name, logo and colour, and nothing else around it. A bill or a prescription can be printed, saved or shared on WhatsApp straight from the phone. A doctor who works at two clinics keeps both on the same phone and switches between them, each with its own sign-in.",
+            "type": "p"
+          },
+          {
+            "text": "Records that hold still",
+            "type": "h"
+          },
+          {
+            "text": "A medical record is only useful if people can rely on it. So in SaveBytes Health a signed visit is locked. If something needs correcting, the doctor adds a dated note under it. The original stays, and everyone can see what changed and when.",
+            "type": "p"
+          },
+          {
+            "text": "Each person sees only their part. The desk books and bills but does not see diagnoses. The nurse takes vitals but cannot write a diagnosis. Doctors do not see money unless the owner allows it. This is enforced by the server that holds the records, not just hidden on the screen.",
+            "type": "p"
+          },
+          {
+            "text": "And the records belong to the clinic. Any time, an admin can download every record and every uploaded file in one archive, in FHIR, the open format clinical systems around the world use. Nobody has to ask us for permission to leave.",
+            "type": "p"
+          },
+          {
+            "text": "One price, every specialty",
+            "type": "h"
+          },
+          {
+            "text": "Our pricing is on the website, and every plan includes every specialty we have built: dental, child care and general medicine. A clinic that adds a dentist does not buy a second product. It turns on the dental pack, and the tooth chart appears for dental visits on the same patient record.",
+            "type": "p"
+          },
+          {
+            "text": "We also label each specialty honestly. Dental is a Pilot: ready to use, with us close by. Child care and general medicine are Drafts: built, and being checked by practising doctors before we call them anything more.",
+            "type": "p"
+          },
+          {
+            "text": "How we will grow",
+            "type": "h"
+          },
+          {
+            "text": "Every part of SaveBytes Health climbs the same ladder. It starts as a Draft, built but not yet checked by a clinician. It becomes a Pilot when one doctor has reviewed it and one clinic has used it for real, with us beside them. It becomes Validated only when more clinics have used it and the problems they found are fixed. We will not skip a step to make a feature page look longer.",
+            "type": "p"
+          },
+          {
+            "text": "What comes next follows what clinics ask us for most. Reminders that go out on their own, from the clinic’s own WhatsApp number, so the desk does not have to press send forty times a day. Child care and general medicine moving from Draft to Pilot, with doctors who see children and adults every day. After that, the things a growing clinic reaches for: a patient app, ABDM, a laboratory, a pharmacy. Each one will arrive when a clinic needs it and when we can do it properly, not before.",
+            "type": "p"
+          },
+          {
+            "text": "We will not put dates on these. We would rather tell you something is ready on the day it is ready.",
+            "type": "p"
+          },
+          {
+            "text": "Small, on purpose",
+            "type": "h"
+          },
+          {
+            "text": "There is a version of this company that adds forty modules, a dashboard for every role and a badge for every certificate. We do not want to build it.",
+            "type": "p"
+          },
+          {
+            "text": "We want to build the version where the receipt is right, the pen still works, the record does not change behind anyone’s back, and the clinic can leave whenever it likes. If we do those things well, one clinic at a time, the rest of the list will take care of itself.",
+            "type": "p"
+          }
+        ],
+        "section": "health",
+        "summary": "Every clinic software lists the same features. We decided to compete on what sits inside each line, and to grow one honest step at a time."
+      }
+    },
+    {
+      "slug": "one-record-three-specialties",
+      "title": "One record, three specialties",
+      "date": "2026-11-30",
+      "updatedAt": "2026-12-18T21:09:28.392Z",
+      "readMinutes": 5,
+      "data": {
+        "body": [
+          {
+            "text": "Picture a four-doctor clinic in Navi Mumbai. Two general physicians run the morning OPD, a pediatrician sees children in the evening, and a dentist works from the chair in the back room three days a week. There is one reception desk, one waiting area and one phone number on the board.",
+            "type": "p"
+          },
+          {
+            "text": "Behind the desk there are three software subscriptions. The dentist bought a dental package because it had a tooth chart. The pediatrician signed up for a child care app because it plotted growth. The physicians use the general clinic system that came with the first computer. Each one works well enough on its own.",
+            "type": "p"
+          },
+          {
+            "text": "Now a mother brings her six-year-old in for a fever. Later that week she comes back for a filling, and the child gets a dental check-up on the same visit. By the end of the month the clinic has three copies of the same mother and three copies of the same child, spread across three systems that do not know about each other.",
+            "type": "p"
+          },
+          {
+            "text": "What goes wrong",
+            "type": "h"
+          },
+          {
+            "text": "The first problem is quiet and dangerous. The mother told the physician she is allergic to penicillin, and it was written into the general system. Two weeks later the dentist plans an extraction and thinks about an antibiotic. The dental software shows no allergy, because nobody typed it there. A careful dentist asks again. A rushed afternoon is when someone forgets.",
+            "type": "p"
+          },
+          {
+            "text": "The second problem is at the desk. The receptionist registers the family three times: name, phone, date of birth and address, again and again. A typo in one system and a corrected spelling in another, and now a search for the child finds two people in one place and nobody in the other.",
+            "type": "p"
+          },
+          {
+            "text": "The third problem is money. The family gets three bills from three systems for what they think of as one clinic. The owner closes the day by adding up three reports by hand. And the clinic pays three subscriptions for what is, underneath, the same job: knowing who the patient is and what happened to them.",
+            "type": "p"
+          },
+          {
+            "text": "None of this is anyone’s fault. Each doctor chose a good tool for their own work. The trouble is that the patient does not belong to one specialty. She belongs to the clinic.",
+            "type": "p"
+          },
+          {
+            "text": "One patient, one timeline",
+            "type": "h"
+          },
+          {
+            "text": "SaveBytes Health starts from the other end. Each clinic keeps one record per patient. The mother is registered once, the child is registered once, and they are linked as family. Allergies, phone number and address live in one place, so what the physician records is what the dentist sees.",
+            "type": "p"
+          },
+          {
+            "text": "Every visit lands on the same timeline. The fever consult from Monday, the filling from Thursday and the growth check from next month sit side by side in date order, each marked with its specialty and the doctor who saw the patient.",
+            "type": "p"
+          },
+          {
+            "text": "They are not merged. A dental visit stays a dental visit, with its own notes and its own plan. We did not want one giant form that tries to be everything to everyone. Side by side is enough for the next doctor to see what happened, without anyone’s notes being rewritten into someone else’s format.",
+            "type": "p"
+          },
+          {
+            "text": "Each visit also opens its own screen. A dental visit opens the tooth chart, the treatment plan and the estimate. A child care visit opens the growth chart. A general visit opens a plain consult: complaints, vitals, findings and prescription. Each doctor works in the screen made for their specialty, and the record underneath stays one.",
+            "type": "p"
+          },
+          {
+            "text": "Packs, not products",
+            "type": "h"
+          },
+          {
+            "text": "We call a specialty a pack. A pack is not a separate product with its own login and its own patient list. It is content and screens: the tooth chart and dental procedures for dentistry, the growth chart and the screens a pediatrician needs for child care, and so on.",
+            "type": "p"
+          },
+          {
+            "text": "A clinic switches on the packs for the specialties it has. A general clinic that brings in a dentist turns on the dental pack, and the tooth chart appears for dental visits. Nothing has to be moved across and nobody has to be registered again.",
+            "type": "p"
+          },
+          {
+            "text": "Turning a pack off hides its screens. It never deletes data. If the dentist leaves and the clinic switches the dental pack off, every past dental visit stays on the patient’s timeline, and the records are all there when a new dentist joins and the pack is switched back on. A clinic’s records should not depend on which doctors it has this year.",
+            "type": "p"
+          },
+          {
+            "text": "Why we do not charge per specialty",
+            "type": "h"
+          },
+          {
+            "text": "Many clinic systems sell each specialty as an add-on. That makes sense for the seller. It makes less sense for the clinic, because it puts a price on keeping the record whole. If adding a dentist costs extra, some clinics will keep the dentist on a separate system, and the three copies come back.",
+            "type": "p"
+          },
+          {
+            "text": "So every SaveBytes Health plan includes every pack we have released. You pay for the clinic, not for the number of specialties in it. When a new pack is ready, a clinic on any plan can switch it on. The plans are on our pricing page at savebytes.in/health/pricing.",
+            "type": "p"
+          },
+          {
+            "text": "Where things stand",
+            "type": "h"
+          },
+          {
+            "text": "Here is the honest order. The dental pack comes first: tooth chart, treatment plans, estimates and recalls. Child care is next, and a practising pediatrician is reviewing it before we call it ready. General medicine follows after that. Until a pack is released, its screens are not switched on for any clinic.",
+            "type": "p"
+          },
+          {
+            "text": "We would rather ship one specialty that a dentist trusts than three that nobody does. Each pack goes out when the doctors who will use it say it is right, and it joins the same record the clinic already keeps.",
+            "type": "p"
+          },
+          {
+            "text": "If you run a clinic with more than one kind of doctor and this sounds familiar, write to us. We would like to hear how your clinic keeps its records today.",
+            "type": "p"
+          }
+        ],
+        "section": "health",
+        "summary": "When a dentist, a pediatrician and a GP share one clinic, they should share one patient record, not three subscriptions holding three copies of the same family."
+      }
+    },
+    {
+      "slug": "why-fhir-and-medplum",
+      "title": "Why we chose FHIR and Medplum instead of our own schema",
+      "date": "2026-11-10",
+      "updatedAt": "2026-12-18T21:09:28.398Z",
+      "readMinutes": 3,
+      "data": {
+        "body": [
+          {
+            "text": "Every engineer starting a healthcare project faces the exact same temptation: look at FHIR, recoil at its complexity, and decide to write a custom Postgres schema instead.",
+            "type": "p"
+          },
+          {
+            "text": "It seems completely reasonable on day one. A standard FHIR Patient resource has dozens of nested fields for telecom systems, contact relationships, multiple identifiers, and marital status extensions. Why bother with all that JSON when a simple table with id, name, phone, date_of_birth, and gender takes twenty lines of SQL?",
+            "type": "p"
+          },
+          {
+            "text": "You build the initial schema in an afternoon. It feels fast, clean, and elegant. But healthcare data is deceptive: it appears simple only until real clinical practice arrives.",
+            "type": "p"
+          },
+          {
+            "text": "The day-300 trap",
+            "type": "h"
+          },
+          {
+            "text": "By month six, edge cases begin accumulating. A patient has a legal name, a preferred name, an ABHA address under Ayushman Bharat, a local clinic record number, and an MRN from a referral hospital. Your simple phone column is now an array, and gender needs to distinguish between administrative gender and biological sex for lab reference ranges.",
+            "type": "p"
+          },
+          {
+            "text": "Then clinical observations arrive. A blood pressure reading is not just a single integer: it is systolic, diastolic, the patient’s position, cuff size, and a timestamp. A prescription is not just a text field with a drug name: it requires active molecules, brand formulations, dosage quantities, duration, refill limits, substitution permissions, and structured instructions.",
+            "type": "p"
+          },
+          {
+            "text": "And then comes interoperability. When you need to integrate with an external diagnostic lab, connect to an imaging PACS server, or integrate with India’s ABDM gateway, you discover that every external system speaks FHIR.",
+            "type": "p"
+          },
+          {
+            "text": "If you built a proprietary schema, you are now forced to spend months maintaining an ad-hoc, brittle translation engine that maps your internal columns into FHIR bundles. You became an interoperability company by accident—and a bad one.",
+            "type": "p"
+          },
+          {
+            "text": "Choosing boring plumbing",
+            "type": "h"
+          },
+          {
+            "text": "FHIR (Fast Healthcare Interoperability Resources) is not clever; it is battle-tested. It represents more than a decade of international consensus on how clinical data actually behaves in the real world.",
+            "type": "p"
+          },
+          {
+            "text": "Instead of reinventing that wheel, we chose to make SaveBytes FHIR-native from the very first commit, using Medplum as our open-source backend backbone.",
+            "type": "p"
+          },
+          {
+            "text": "Medplum handles the undifferentiated heavy lifting of healthcare software: compliant FHIR R4 storage, strict schema validation, cryptographic audit trails, and role-based access controls. It treats healthcare data not as arbitrary blobs, but as strongly typed, validated medical resources.",
+            "type": "p"
+          },
+          {
+            "text": "By delegating the plumbing to an open standard, we gained immediate structural rigor that would have taken a dedicated backend team years to build from scratch.",
+            "type": "p"
+          },
+          {
+            "text": "Where the engineering actually belongs",
+            "type": "h"
+          },
+          {
+            "text": "The competitive advantage of clinical software is never its database schema. The doctor in the consultation room does not care whether your database uses Postgres JSONB or relational foreign keys.",
+            "type": "p"
+          },
+          {
+            "text": "What the doctor cares about is latency. Can they find an allergy in twenty milliseconds? Can they type three letters of an antibiotic and see the exact pediatric formulation appear in the next animation frame? Does the interface keep working when the clinic broadband drops out?",
+            "type": "p"
+          },
+          {
+            "text": "Choosing FHIR and Medplum freed us to spend one hundred percent of our engineering bandwidth where it matters most: client-side performance, local-first offline caching, zero-layout-shift rendering, and ergonomic keyboard navigation.",
+            "type": "p"
+          },
+          {
+            "text": "The anti-lock-in promise",
+            "type": "h"
+          },
+          {
+            "text": "There is a deeper ethical reason to build on open standards.",
+            "type": "p"
+          },
+          {
+            "text": "For decades, legacy practice management vendors in India have held clinic records hostage. If a clinic wanted to switch software, they were handed encrypted SQL dumps, charged exorbitant \"data migration fees,\" or simply told that export was impossible.",
+            "type": "p"
+          },
+          {
+            "text": "When software is natively built on FHIR, data lock-in disappears. A clinic’s patients, appointments, encounters, and prescriptions are already structured in the global open standard. If a doctor ever decides to leave SaveBytes, they can export their complete archive in standard FHIR JSON with a single click and import it into any compliant system in the world.",
+            "type": "p"
+          },
+          {
+            "text": "We believe trust is earned through speed, reliability, and craft—not by trapping customer data behind closed doors.",
+            "type": "p"
+          }
+        ],
+        "section": "platform",
+        "summary": "Inventing a proprietary healthcare schema feels fast on day one. It becomes a trap by day three hundred. Here is why we bet on boring, open standards."
+      }
+    },
+    {
+      "slug": "quiet-software",
+      "title": "Quiet Software",
+      "date": "2026-11-09",
+      "updatedAt": "2026-12-18T21:09:28.403Z",
+      "readMinutes": 3,
+      "data": {
+        "body": [
+          {
+            "text": "Almost every modern piece of enterprise software is terrified that you will forget it exists.",
+            "type": "p"
+          },
+          {
+            "text": "It pops up banners asking you to try new features. It drops a modal into the middle of your screen asking how likely you are to recommend it to a colleague. It animates badges, paints cards in saturated gradients, and displays celebratory illustrations when you complete a routine form. It behaves not like a tool, but like an attention-seeking product trying to prove that its engineering committee was busy.",
+            "type": "p"
+          },
+          {
+            "text": "In consumer software, this is merely annoying. Inside an examination room or a busy outpatient clinic, it is destructive.",
+            "type": "p"
+          },
+          {
+            "text": "Tools vs. feeds",
+            "type": "h"
+          },
+          {
+            "text": "Consider the physical instruments a doctor relies on: a stethoscope, a reflex hammer, a blood pressure cuff, a prescription pad. None of these tools ping. None of them slide into your peripheral vision to announce an update. They have no notification feeds and no celebratory confetti.",
+            "type": "p"
+          },
+          {
+            "text": "A stethoscope waits in absolute silence on the desk. You pick it up, place it against a chest, hear heart sounds with unvarnished clarity, and set it down. It does not ask you to rate the experience. It does not try to retain your attention.",
+            "type": "p"
+          },
+          {
+            "text": "Physical instruments are quiet because they are built for professionals doing serious work. Software used by clinicians under pressure should hold itself to the exact same standard.",
+            "type": "p"
+          },
+          {
+            "text": "The cult of engagement",
+            "type": "h"
+          },
+          {
+            "text": "Why did medical software become so loud in the first place?",
+            "type": "p"
+          },
+          {
+            "text": "Over the last fifteen years, enterprise product design absorbed the worst habits of consumer social feeds: measuring \"daily active engagement,\" \"time on screen,\" and \"feature adoption rates.\" If a user spent ten minutes navigating a screen, product dashboards called it high engagement.",
+            "type": "p"
+          },
+          {
+            "text": "In a clinic, the opposite is true. Time spent staring at a screen is time stolen from looking at a patient. A doctor looking down at a laptop is not \"engaged\"—they are obstructed. The best clinical software is software that gets the doctor back to looking at the patient as fast as humanly possible.",
+            "type": "p"
+          },
+          {
+            "text": "Principles of restraint",
+            "type": "h"
+          },
+          {
+            "text": "Building quiet software requires an aggressive commitment to omission. It means deciding what never belongs in the product:",
+            "type": "p"
+          },
+          {
+            "type": "ol",
+            "items": [
+              {
+                "lead": "No unsolicited modals.",
+                "text": "A dialog box should only lock the screen if a prescription contains a dangerous drug-allergy interaction or lethal contraindication. It should never appear to confirm that a routine record was saved. If a save succeeds, the system should simply save it and remain quiet."
+              },
+              {
+                "lead": "Zero decorative noise.",
+                "text": "Gradients, glowing drop-shadows, and floating pastel cards have no place in clinical software. They add visual friction and tire the eyes over an eight-hour shift. High-contrast typography, clean borders, and crisp tabular alignment allow doctors to scan labs and dosages without cognitive strain."
+              },
+              {
+                "lead": "Speed is silence.",
+                "text": "Sluggish software is loud. A three-hundred-millisecond loading spinner is a cognitive interruption; a sub-fifty-millisecond response feels like thought. When inputs respond instantaneously, the machine disappears and thought translates directly into documentation."
+              },
+              {
+                "lead": "Keyboard first.",
+                "text": "Moving a hand from the keyboard to the mouse breaks clinical cadence. Searching a medicine, selecting a dosage, specifying frequency, and issuing a prescription should happen through predictable, ergonomic keystrokes—competing with the raw speed of a pen on paper."
+              }
+            ]
+          },
+          {
+            "text": "Respecting the room",
+            "type": "h"
+          },
+          {
+            "text": "A consultation room is an intimate, high-stakes space. A patient is often anxious, vulnerable, or in pain. A doctor has only a few minutes to synthesize medical history, listen to symptoms, and decide on a course of care.",
+            "type": "p"
+          },
+          {
+            "text": "In that room, software has only one legitimate role: to be a silent, dependable instrument that catches errors, preserves records, and gets out of the way.",
+            "type": "p"
+          },
+          {
+            "text": "Software does not need to be loud to be transformative. It just needs to be quiet.",
+            "type": "p"
+          }
+        ],
+        "section": "team",
+        "summary": "Why tools should behave like physical instruments: zero unnecessary modals, no decorative noise, and software that refuses to interrupt."
+      }
+    },
+    {
+      "slug": "the-3-minute-opd",
+      "title": "The 3-minute OPD: Why doctors keep going back to paper",
+      "date": "2026-11-08",
+      "updatedAt": "2026-12-18T21:09:28.407Z",
+      "readMinutes": 3,
+      "data": {
+        "body": [
+          {
+            "text": "Walk into almost any private clinic or small hospital OPD in Navi Mumbai or Mumbai around ten in the morning. The waiting room is full. Thirty or forty people are sitting on plastic chairs, holding plastic folders with past blood tests and handwritten slips. If the doctor spends more than four minutes with each patient, the morning clinic will run past three in the afternoon.",
+            "type": "p"
+          },
+          {
+            "text": "On the doctor’s desk there is usually a computer. Sometimes a modern all-in-one desktop, sometimes a laptop pushed into a corner. On its screen is an enterprise clinic management software, running in a browser tab.",
+            "type": "p"
+          },
+          {
+            "text": "Yet ninety percent of what happens during that consultation happens on paper. The doctor listens, asks three or four sharp questions, pulls over a printed prescription pad, and writes with a ballpoint pen: the primary finding, three medicines with dosage frequencies in 1-0-1 shorthand, and a follow-up date. The entire physical act takes forty-five seconds.",
+            "type": "p"
+          },
+          {
+            "text": "The computer sits untouched. In many clinics, a receptionist copies the handwritten pad into the software hours later just so an invoice can be printed or an inventory count adjusted.",
+            "type": "p"
+          },
+          {
+            "text": "Built to be sold, not to be used",
+            "type": "h"
+          },
+          {
+            "text": "Most electronic health record software in India was not built for the person inside the consultation room. It was built for the administrator who signs the purchase order.",
+            "type": "p"
+          },
+          {
+            "text": "The buyer wants feature checklists: an inventory module, a pharmacy ERP, human resource tracking, billing reconciliation, and forty different analytical dashboards with pie charts. Each module brings its own mandatory fields. Each field brings a dropdown.",
+            "type": "p"
+          },
+          {
+            "text": "By the time that software lands in front of the doctor, prescribing a routine antacid requires six clicks: click Add medication, search the brand name, select the formulation from a dropdown, choose the dosage unit from another dropdown, click into a frequency modal, uncheck \"before food\", click save, and confirm.",
+            "type": "p"
+          },
+          {
+            "text": "In a room where thirty-five people are waiting and a three-year-old is crying, fifteen clicks per prescription is not a minor inconvenience. It is an operational failure. So the doctor does what any rational professional does under pressure: they push the keyboard away and pick up the pen.",
+            "type": "p"
+          },
+          {
+            "text": "Software that wastes nothing",
+            "type": "h"
+          },
+          {
+            "text": "In my first year of engineering college, I created a GitHub repository and named it SaveBytes. It started as an engineer’s habit: good software should use less memory, run fewer background loops, and avoid burning CPU cycles on things nobody asked for.",
+            "type": "p"
+          },
+          {
+            "text": "When I began visiting local clinics and talking to doctors about how their day actually runs, that engineering reflex took on a human meaning.",
+            "type": "p"
+          },
+          {
+            "text": "In a busy clinic, latency is not an abstract metric on an analytics graph. Latency is forty seconds stolen from a patient who waited an hour to be heard. Every unnecessary modal, every spinning loading wheel, and every administrative form field that has nothing to do with immediate clinical care wastes someone’s time and patience.",
+            "type": "p"
+          },
+          {
+            "text": "Efficiency in software is not just an aesthetic choice. It is a form of respect: respect for the computer, respect for the doctor’s attention, and respect for the patient’s time.",
+            "type": "p"
+          },
+          {
+            "text": "The quiet alternative",
+            "type": "h"
+          },
+          {
+            "text": "The answer to bloated clinic software is not to layer more menus, dashboards, or \"AI badges\" on top of an already broken workflow. The answer is doing fewer things, and doing them with extreme restraint.",
+            "type": "p"
+          },
+          {
+            "text": "It means a single screen that mirrors how a consultation actually moves: the day’s queue, the patient banner with known allergies, today’s vitals recorded by the nurse, and a clean prescription area.",
+            "type": "p"
+          },
+          {
+            "text": "It means keyboard-first speed that can compete with the friction of ink on paper: type three letters of a medicine, hit enter, tab to frequency, tab to duration, and hit enter again. Four seconds, zero popups.",
+            "type": "p"
+          },
+          {
+            "text": "And it means building on open medical data standards (FHIR) underneath, so the clinic truly owns its records and can export them anytime without being locked into a proprietary silo.",
+            "type": "p"
+          },
+          {
+            "text": "Good software should feel like a good assistant: present and reliable the moment you need it, and invisible when you don’t. Until clinic software earns that kind of quiet trust, doctors will keep doing the smartest thing possible.",
+            "type": "p"
+          },
+          {
+            "text": "They will keep reaching for the paper pad.",
+            "type": "p"
+          }
+        ],
+        "section": "health",
+        "summary": "A busy clinic has three minutes per patient. Software built with forty modules and fifteen clicks per prescription never had a chance."
+      }
+    }
+  ],
+  "changes": [
+    {
+      "slug": "health-version-1",
+      "title": "Version 1 is ready",
+      "date": "2026-12-19",
+      "updatedAt": "2026-12-18T21:09:28.412Z",
+      "data": {
+        "body": "The first full release of SaveBytes Health, for dental, child care and general medicine clinics.",
+        "groups": [
+          {
+            "items": [
+              {
+                "area": "Desk",
+                "line": "One live queue for the desk, the nurse and the doctor"
+              },
+              {
+                "area": "Prescriptions",
+                "line": "Prescriptions with saved sets, allergy alerts and a link sent to the patient on WhatsApp"
+              },
+              {
+                "area": "Billing",
+                "line": "Bills, receipts, GST documents and CA exports"
+              },
+              {
+                "area": "Dental",
+                "line": "Dental tooth chart and treatment plans"
+              },
+              {
+                "area": "Child care",
+                "line": "Child growth curves and vaccine schedule"
+              }
+            ],
+            "title": "New"
+          }
+        ],
+        "product": "health"
+      }
+    }
+  ],
+  "launches": [
+    {
+      "slug": "health-version-1",
+      "title": "SaveBytes Health version 1 is ready.",
+      "date": "2026-12-19",
+      "updatedAt": "2026-12-18T21:09:28.416Z",
+      "data": {
+        "set": "clinic",
+        "icon": "rocket",
+        "lead": "Patient records for clinics with 2 to 5 doctors, for dental, child care and general medicine. One record for the whole visit, from the front desk to the bill.",
+        "line": "Patient records for clinics, for dental, child care and general medicine.",
+        "group": "Care",
+        "action": "Message us on WhatsApp",
+        "product": "SaveBytes Health",
+        "actionHref": "https://wa.me/918789286009"
+      }
+    }
+  ],
+  "legal": [
+    {
+      "slug": "privacy",
+      "title": "What we do with your details.",
+      "date": "2026-11-30",
+      "updatedAt": "2026-12-18T21:09:28.420Z",
+      "data": {
+        "lead": "Short version: very little, and nothing you would not expect. Here is all of it, in plain words.",
+        "sections": [
+          {
+            "items": [
+              {
+                "term": "What we collect",
+                "text": "Only what you type into the contact form: your name, clinic or company, role, phone or email, city and an optional message."
+              },
+              {
+                "term": "Where it goes",
+                "text": "The form is sent to the SaveBytes Platform API, which is our own server. Your enquiry is stored in our admin panel and a copy is emailed to the founder. No outside form service sees it."
+              },
+              {
+                "term": "Why",
+                "text": "Only to reply to you, and if you join early access, to set up your clinic with you. We do not add you to a newsletter unless you ask."
+              },
+              {
+                "term": "How long we keep it",
+                "text": "Enquiries are kept for 24 months and then deleted. If you ask us to delete yours sooner, we will."
+              },
+              {
+                "term": "Analytics",
+                "text": "This site runs no analytics and sets no cookies. That is why there is no cookie banner."
+              },
+              {
+                "term": "Patient data",
+                "text": "This website never sees patient records. They live only inside SaveBytes Health."
+              }
+            ],
+            "title": "This website."
+          },
+          {
+            "items": [
+              {
+                "term": "Who decides",
+                "text": "The clinic owns its records and decides what is recorded about its patients. SaveBytes stores and processes those records on the clinic’s behalf, only to run the software for that clinic."
+              },
+              {
+                "term": "Kept apart",
+                "text": "Each clinic has its own separate record store on our hosted servers. One clinic can never see another clinic’s records."
+              },
+              {
+                "term": "Who can see what",
+                "text": "Clinic staff see only what their role allows. The clinic decides who has which role."
+              },
+              {
+                "term": "Changes are recorded",
+                "text": "Every change to a record is recorded: who made it and when."
+              },
+              {
+                "term": "Backups",
+                "text": "Backups are encrypted and kept away from the main server, so one failure cannot lose your records."
+              },
+              {
+                "term": "What we never do",
+                "text": "We never sell clinic or patient data. We never use it for advertising, and we never use it to train AI models."
+              },
+              {
+                "term": "How long records stay",
+                "text": "Records are kept for at least 3 years from a patient’s last visit. Nothing is ever deleted automatically."
+              },
+              {
+                "term": "Taking it with you",
+                "text": "A clinic can export all of its records at any time, in an open format."
+              },
+              {
+                "term": "If something goes wrong",
+                "text": "If we find that a clinic’s records have been exposed or accessed without permission, we tell the clinic without delay, say what happened and what we are doing about it."
+              },
+              {
+                "term": "Messages to patients",
+                "text": "WhatsApp and SMS messages go to a patient only when clinic staff press send. The software does not message patients on its own."
+              }
+            ],
+            "title": "SaveBytes Health."
+          },
+          {
+            "items": [
+              {
+                "term": "See, fix or delete",
+                "text": "You can ask what personal details we hold about you, ask us to correct them, or ask us to delete them. Write to {email} and we will reply and confirm when it is done."
+              },
+              {
+                "term": "Grievances",
+                "text": "If you are unhappy with how we have handled your details, write to our founder, Ankit Singh, at {email}. The founder is our contact for grievances and will reply personally."
+              },
+              {
+                "term": "If you are a patient",
+                "text": "Your records belong to your clinic, so please ask your clinic first. They can see, correct or export your records directly, and we will help them do it."
+              }
+            ],
+            "title": "Your rights."
+          },
+          {
+            "items": [
+              {
+                "term": "Updates",
+                "text": "If we change this policy, we will update this page and the date below. If a change affects clinics using SaveBytes Health, we will tell them before it takes effect."
+              },
+              {
+                "term": "Under review",
+                "text": "This policy is being reviewed by a lawyer under India’s Digital Personal Data Protection Act, and we will update it after that review."
+              }
+            ],
+            "title": "Changes."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "terms",
+      "title": "The terms, in plain words.",
+      "date": "2026-11-30",
+      "updatedAt": "2026-12-18T21:09:28.425Z",
+      "data": {
+        "lead": "What you can expect from us, and what we ask of you, when you use savebytes.in or SaveBytes Health.",
+        "sections": [
+          {
+            "items": [
+              {
+                "term": "Who we are",
+                "text": "SaveBytes is a software company in Navi Mumbai, Maharashtra, run by its founder, Ankit Singh. We build SaveBytes Health, clinic management and patient records software. In these terms, “we” means SaveBytes and “you” means you, or the clinic you sign up for."
+              },
+              {
+                "term": "Using the website",
+                "text": "You can read savebytes.in freely. Please do not try to break it, overload it or copy it wholesale. What we do with the details you send us is in our {privacy}."
+              }
+            ],
+            "title": "The basics."
+          },
+          {
+            "items": [
+              {
+                "term": "Plans",
+                "text": "SaveBytes Health comes in three plans: Solo, Clinic and Centre. The current prices and what each plan includes are on the {pricing}. Each plan is priced per clinic location, with unlimited doctors and staff and every specialty. SaveBytes is not registered under GST, so no GST is added; if that changes, we will tell you before your next term, and a term you have already paid for never changes."
+              },
+              {
+                "term": "Billing",
+                "text": "You can pay monthly, or for 3, 6 or 12 months at a time. Every plan is billed in advance, at the start of each month or term. Longer terms cost less per month, as shown on the pricing page. You pay by UPI or bank transfer against our invoice."
+              },
+              {
+                "term": "Extra locations",
+                "text": "Another location of the same clinic costs half its plan’s price and adds half the plan’s WhatsApp messages and storage, as shown on the pricing page. It is billed for the months left in your term."
+              },
+              {
+                "term": "Messages and storage",
+                "text": "Each plan includes a number of automatic WhatsApp messages a month and an amount of storage. When the messages run out, automatic messages pause until your next billing date unless you buy a pack; sending by hand is never limited. If your files go over the storage, you have 30 days to add storage before new uploads stop. Nothing is ever deleted."
+              },
+              {
+                "term": "Your price",
+                "text": "Prices may change before general release, but the price you paid holds for the term you paid for. We will tell you before a new price applies to your next term."
+              },
+              {
+                "term": "Founding clinics",
+                "text": "The first 10 clinics get the first month free, then the Founding price shown on the pricing page for 12 months. After that year, you move to the plan you need at its 12-month price, even if you pay monthly. In return, we ask for a short call once a month to tell us what to fix."
+              },
+              {
+                "term": "Free first month",
+                "text": "The founding free month needs no card. You will not be charged unless you decide to continue after it."
+              }
+            ],
+            "title": "Plans and paying."
+          },
+          {
+            "items": [
+              {
+                "term": "Monthly plans",
+                "text": "You can cancel at any time. Your plan stops at the end of the month you have paid for, and you are not charged again."
+              },
+              {
+                "term": "3, 6 and 12 month terms",
+                "text": "If you cancel within 14 days of paying for a term, we refund the full amount. After 14 days the payment is not refundable, and your plan keeps running until the term ends."
+              },
+              {
+                "term": "Your records after you leave",
+                "text": "Your records stay ready to export for 60 days after your plan ends, so you can take everything with you."
+              }
+            ],
+            "title": "Cancelling."
+          },
+          {
+            "items": [
+              {
+                "term": "Your data stays yours",
+                "text": "Your clinic owns its records. We only store and process them to run the software for you, and you can export all of them at any time, in an open format. We never sell them, use them for advertising or use them to train AI."
+              },
+              {
+                "term": "Clinical responsibility",
+                "text": "SaveBytes Health helps you keep records, write prescriptions and run the clinic. It does not give medical advice. The doctor decides every diagnosis, prescription and treatment, and is responsible for it."
+              },
+              {
+                "term": "Fair use",
+                "text": "Use SaveBytes Health for running your clinic. Please do not share logins between people, try to get into other clinics’ records, resell the software, or send patients messages they have not agreed to. If an account is misused, we may pause it, and we will talk to you first wherever we can."
+              },
+              {
+                "term": "Availability",
+                "text": "We work hard to keep SaveBytes Health running, and we announce planned maintenance ahead of time. We do not yet promise a fixed uptime figure."
+              },
+              {
+                "term": "Limits on our liability",
+                "text": "If something goes wrong because of us, our total liability to you is limited to the fees you paid us in the 12 months before it happened."
+              }
+            ],
+            "title": "Using SaveBytes Health."
+          },
+          {
+            "items": [
+              {
+                "term": "Changes to these terms",
+                "text": "If we change these terms, we will update this page and the date below. If a change affects clinics using SaveBytes Health, we will tell you before it takes effect. These terms are also being reviewed by a lawyer, and we will update them after that review."
+              },
+              {
+                "term": "Governing law",
+                "text": "These terms are governed by the laws of India. Any dispute goes to the courts at Navi Mumbai, Maharashtra."
+              },
+              {
+                "term": "Contact",
+                "text": "Questions about these terms? Write to {email} or message us on WhatsApp at {whatsapp}."
+              }
+            ],
+            "title": "Everything else."
+          }
+        ]
+      }
+    }
+  ],
+  "plans": [
+    {
+      "id": "founding",
+      "name": "Founding",
+      "tagline": "First 10 clinics, first month free",
+      "prices": {
+        "m1": 999,
+        "m3": 999,
+        "m6": 999,
+        "m12": 999,
+        "year": 11988
+      },
+      "messagesPerMonth": 2000,
+      "storageGb": 50,
+      "extraLocation": {
+        "m1": 749,
+        "m3": 749,
+        "m6": 749,
+        "m12": 749,
+        "year": 8988,
+        "storageGb": 25,
+        "messagesPerMonth": 1000
+      },
+      "placesLeft": 10
+    },
+    {
+      "id": "solo",
+      "name": "Solo",
+      "tagline": "A small practice",
+      "prices": {
+        "m1": 1499,
+        "m3": 1399,
+        "m6": 1299,
+        "m12": 1249,
+        "year": 14990
+      },
+      "messagesPerMonth": 1000,
+      "storageGb": 10,
+      "extraLocation": {
+        "m1": 750,
+        "m3": 700,
+        "m6": 650,
+        "m12": 625,
+        "year": 7495,
+        "storageGb": 5,
+        "messagesPerMonth": 500
+      },
+      "placesLeft": null
+    },
+    {
+      "id": "clinic",
+      "name": "Clinic",
+      "tagline": "A busy clinic",
+      "prices": {
+        "m1": 3499,
+        "m3": 3299,
+        "m6": 3099,
+        "m12": 2916,
+        "year": 34990
+      },
+      "messagesPerMonth": 3000,
+      "storageGb": 50,
+      "extraLocation": {
+        "m1": 1750,
+        "m3": 1650,
+        "m6": 1550,
+        "m12": 1458,
+        "year": 17495,
+        "storageGb": 25,
+        "messagesPerMonth": 1500
+      },
+      "placesLeft": null
+    },
+    {
+      "id": "centre",
+      "name": "Centre",
+      "tagline": "A multispecialty centre",
+      "prices": {
+        "m1": 6499,
+        "m3": 6099,
+        "m6": 5799,
+        "m12": 5416,
+        "year": 64990
+      },
+      "messagesPerMonth": 8000,
+      "storageGb": 200,
+      "extraLocation": {
+        "m1": 3250,
+        "m3": 3050,
+        "m6": 2900,
+        "m12": 2708,
+        "year": 32495,
+        "storageGb": 100,
+        "messagesPerMonth": 4000
+      },
+      "placesLeft": null
+    }
+  ]
+}

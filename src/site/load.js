@@ -5,7 +5,9 @@
  *
  *   PLATFORM_API_URL   the Platform API, e.g. https://api.savebytes.in (.env.production)
  *
- * If any of it cannot be read, the build stops, so a page with missing or old content is never published.
+ * If the Platform API is down (no answer, or HTTP 5xx), the site is built from the last saved copy, fallback.json,
+ * and the build log says so. Refresh that copy with "npm run content:save". If the API answers but its content is
+ * wrong or incomplete, the build still stops, so a broken page is never published.
  * Server only: this file is imported by the page files, never by the browser.
  */
 
@@ -24,14 +26,19 @@ function base() {
    asks with its own stamp, so a rebuild after publishing in the admin always reads the new content. */
 const STAMP = process.env.SITE_BUILD_STAMP || String(Date.now());
 
+/* The Platform API is not there: only this falls back to the saved copy. */
+class PlatformDown extends Error {}
+const WAIT_MS = 15000;
+
 async function read(path) {
   const url = base() + path;
   let res;
   try {
-    res = await fetch(url + '?build=' + STAMP, { cache: 'force-cache' });
+    res = await fetch(url + '?build=' + STAMP, { cache: 'force-cache', signal: AbortSignal.timeout(WAIT_MS) });
   } catch (err) {
-    throw new Error(`Could not reach ${url}: ${err.message}`);
+    throw new PlatformDown(`Could not reach ${url}: ${err.message}`);
   }
+  if (res.status >= 500) throw new PlatformDown(`Could not read ${url}: HTTP ${res.status}`);
   if (!res.ok) throw new Error(`Could not read ${url}: HTTP ${res.status}`);
   return res.json();
 }
@@ -51,6 +58,13 @@ function checkPlans(body) {
     if (!ok) throw new Error(`plan "${pl && pl.id}" is missing a price or an allowance`);
   }
   return plans;
+}
+
+/** The saved copy, checked like the real thing. Always the whole set, so prices and pages never come from two dates. */
+async function savedCopy(reason) {
+  const { savedOn, plans, ...lists } = (await import('./fallback.json')).default;
+  console.warn(`\n[content] ${reason}\n[content] The Platform API is down: building from the copy saved on ${savedOn}.\n`);
+  return { ...lists, plans: checkPlans({ plans }) };
 }
 
 let loaded;
@@ -76,7 +90,10 @@ export function loadSite() {
       if (missing.length)
         throw new Error(`the platform has no published ${missing.join(' or ')} page: publish it in the Platform admin (Website), then rebuild`);
       return { articles, changes, launches, legal, plans };
-    })();
+    })().catch((err) => {
+      if (err instanceof PlatformDown) return savedCopy(err.message);
+      throw err;
+    });
     // a failed read is not kept, so the next page in a dev session tries again
     loaded.catch(() => {
       loaded = undefined;

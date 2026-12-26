@@ -8,6 +8,7 @@ Marketing site for [savebytes.in](https://savebytes.in). Next.js 14 (App Router)
 npm install
 npm run dev        # http://localhost:3000
 npm run build      # static site in out/
+npm run content:save # saves the copy used when the Platform API is down; run after publishing, then commit
 npm run typecheck && npm run lint
 npm run test:e2e   # needs a build first; set CHROMIUM_PATH if Playwright's browser isn't installed
 ``` 
