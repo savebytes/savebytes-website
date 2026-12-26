@@ -4,8 +4,9 @@
  site is built (src/site/load.js). Edited in the Platform admin, Website section. */
 'use client';
 import * as React from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import S from '../ds/savebytes';
+import { applyTheme, chooseTheme, currentTheme, subscribeTheme, watchTheme } from './theme';
 
 const h = React.createElement;
 const { useState, useEffect } = React;
@@ -107,6 +108,9 @@ export function SiteClicks() {
   useEffect(() => {
     if (lowEnd()) document.documentElement.classList.add('pg-low');
   }, []);
+  const pathname = usePathname();
+  useEffect(watchTheme, []);
+  useEffect(applyTheme, [pathname]);
   useEffect(() => {
     const here = () => location.pathname.replace(/\/+$/, '') || '/';
     const go = (path) => {
@@ -190,6 +194,7 @@ const PRODUCTS = [
         line: 'Patient records, prescriptions and bills for clinics',
         href: '/health',
         icon: 'heart',
+        mark: 'health',
       },
     ],
   },
@@ -484,14 +489,43 @@ function ContentHero(p) {
   );
 }
 
+/* Light or dark. Both icons are in the page and the stylesheet shows the right one, so it is correct before React starts. */
+function ThemeButton() {
+  const dark = React.useSyncExternalStore(subscribeTheme, () => currentTheme() === 'dark', () => false);
+  const icon = (name, ...kids) =>
+    h(
+      'svg',
+      {
+        className: 'pg-theme__' + name, viewBox: '0 0 24 24', width: 20, height: 20, fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.75, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', focusable: 'false',
+      },
+      ...kids,
+    );
+  return h(
+    'button',
+    {
+      type: 'button', className: 'sb-iconbtn pg-theme', role: 'switch', 'aria-checked': dark ? 'true' : 'false',
+      'aria-label': 'Dark mode', title: dark ? 'Switch to light mode' : 'Switch to dark mode',
+      onClick: () => chooseTheme(currentTheme() === 'dark' ? 'light' : 'dark'),
+    },
+    icon('moon', h('path', { d: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z' })),
+    icon(
+      'sun',
+      h('circle', { cx: 12, cy: 12, r: 4 }),
+      h('path', { d: 'M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41' }),
+    ),
+  );
+}
+
 function Shell(p) {
   const news = useLatest();
   return h(
     'div',
-    { className: 'sb-root sb-site sb-stage pg', 'data-flavour': 'consumer', 'data-theme': 'light' },
+    { className: 'sb-root sb-site sb-stage pg', 'data-flavour': 'consumer' },
     p.announce && news.launch ? h(S.AnnouncementBar, { href: news.launch.href, text: news.launch.title }) : null,
     h(S.SiteHeader, {
       logo: h(SiteLogo),
+      tools: h(ThemeButton),
       products: PRODUCTS,
       latest: news.launch ? { text: news.launch.title, href: news.launch.href } : undefined,
       links: [
@@ -688,6 +722,7 @@ export function Home() {
           name: 'SaveBytes Health',
           group: 'Care',
           icon: 'heart',
+          mark: 'health',
           line: 'Patient records, prescriptions and bills for clinics with 2 to 5 doctors.',
           href: '/health',
         }),
@@ -732,6 +767,7 @@ export function Products() {
           name: 'SaveBytes Health',
           group: 'Care',
           icon: 'heart',
+          mark: 'health',
           line: 'Patient records, prescriptions and bills for clinics with 2 to 5 doctors.',
           href: '/health',
         }),
@@ -914,6 +950,97 @@ function DeskToday(p) {
             ),
           ),
         ),
+      ),
+    ),
+  );
+}
+
+/* The Health page's hero: one visit note, close up and tilted, with the nurse and the doctor writing in it at the
+   same time. It plays over and over while it is on screen. With reduced motion, Data Saver or a cheap phone the
+   finished note is simply there. Each line below is [starts at ms, who, text]; the names are samples. */
+const LIVE_LINES = {
+  pulse: [1400, 'nurse', '96 a minute'],
+  spo2: [3600, 'nurse', '98%'],
+  diagnosis: [900, 'doctor', 'Acute tonsillitis. No allergies on record.'],
+  medicine: [5000, 'doctor', 'Paracetamol 650 mg, three times a day, after food'],
+};
+const LIVE_WHO = { nurse: 'Nurse Priya', doctor: 'Dr Asha' };
+const LIVE_KEY = 75; // ms for one letter
+const LIVE_LOOP = 14000;
+const liveEnd = (k) => LIVE_LINES[k][0] + LIVE_LINES[k][2].length * LIVE_KEY;
+/* Whose caret is where: each person's caret waits at the end of their last line until they start the next. */
+const liveAt = (who, ms) =>
+  Object.keys(LIVE_LINES)
+    .filter((k) => LIVE_LINES[k][1] === who && ms >= LIVE_LINES[k][0] - 500)
+    .sort((a, b) => LIVE_LINES[b][0] - LIVE_LINES[a][0])[0];
+function LiveVisit() {
+  const ref = React.useRef(null);
+  const [ms, setMs] = useState(0);
+  useEffect(() => {
+    if (still() || lowEnd()) return setMs(LIVE_LOOP - 1000);
+    let timer = 0,
+      from = performance.now(),
+      gone = 0;
+    const tick = () => {
+      setMs((gone + performance.now() - from) % LIVE_LOOP);
+    };
+    const run = (on) => {
+      if (on && !timer) {
+        from = performance.now();
+        timer = setInterval(tick, LIVE_KEY);
+      } else if (!on && timer) {
+        gone += performance.now() - from;
+        clearInterval(timer);
+        timer = 0;
+      }
+    };
+    const io = new IntersectionObserver((es) => run(es[es.length - 1].isIntersecting));
+    io.observe(ref.current);
+    return () => {
+      io.disconnect();
+      clearInterval(timer);
+    };
+  }, []);
+  const type = (k) => {
+    const [at, who, text] = LIVE_LINES[k];
+    const n = Math.max(0, Math.min(text.length, Math.floor((ms - at) / LIVE_KEY)));
+    const here = liveAt(who, ms) === k;
+    return h(
+      'span',
+      { className: 'pg-live__typed pg-live__typed--' + who },
+      h('span', { className: n ? 'pg-live__ink' : undefined }, text.slice(0, n)),
+      here ? h('span', { className: 'pg-live__caret' + (ms > liveEnd(k) + 1500 ? ' is-idle' : '') }, h('b', null, LIVE_WHO[who])) : null,
+    );
+  };
+  const row = (a, b, note, flag) =>
+    h('div', { className: 'pg-live__row' }, h('span', null, a), h('span', { className: flag ? 'pg-live__flag' : undefined }, b), h('span', null, note));
+  const med = (name, dose, when) => h('div', { className: 'pg-live__med' }, h('b', null, name), h('span', null, dose), h('i', null, when));
+  return h(
+    'div',
+    { ref, className: 'pg-live' + (ms > LIVE_LOOP - 700 || ms < 300 ? ' is-turning' : '') },
+    h(
+      'div',
+      { className: 'pg-live__page' },
+      h('div', { className: 'pg-live__who' }, h('b', null, 'Meera Iyer'), h('span', null, '34 y, Female'), h('span', null, 'Token 8'), h('span', { className: 'pg-live__stage' }, 'In consultation')),
+      h('p', null, 'Fever for 3 days, worse at night, with a sore throat. Took paracetamol twice at home.', h('br'), 'No cough, no rash. Eating less than usual, drinking well.'),
+      h(
+        'div',
+        { className: 'pg-live__table' },
+        h('div', { className: 'pg-live__row pg-live__row--head' }, h('span', null, 'Vitals'), h('span', null, 'Today'), h('span', null, 'Last visit')),
+        row('Temperature', '100.8 °F', '98.4 °F', true),
+        row('Pulse', type('pulse'), '78 a minute'),
+        row('SpO2', type('spo2'), '99%'),
+        row('Blood pressure', '128/84', '122/80'),
+      ),
+      h('h4', null, 'Diagnosis'),
+      h('p', { className: 'pg-live__line' }, type('diagnosis')),
+      h('h4', null, 'Prescription'),
+      h('p', { className: 'pg-live__line' }, type('medicine')),
+      h(
+        'div',
+        { className: 'pg-live__rx' },
+        med('Amoxicillin 500 mg', '1 capsule', 'three times a day, after food, 5 days'),
+        med('Salt water gargle', '1 glass', 'morning and night, 5 days'),
       ),
     ),
   );
@@ -1794,10 +1921,10 @@ export function Health(p) {
       { words: 1, after: 600 },
       h(S.ProductHero, {
         name: 'SaveBytes Health',
+        mark: 'health',
         line: 'Patient records for clinics with 2 to 5 doctors, in one place.',
-        screen: h(Consultation, { height: 760 }),
-        secondary: HOW,
-        news: news.change && news.launch ? { tag: 'New', text: news.change.title, href: news.launch.href } : undefined,
+        typed: false,
+        scene: h(LiveVisit),
       }),
     ),
     chapter(

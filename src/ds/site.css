@@ -1,7 +1,7 @@
 /* savebytes.in page layout. Page-level arrangement only: every colour, size, radius, font and duration
    below is a design-system token. Components come from bundle.css untouched. */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
-html { color-scheme: light; scroll-padding-top: calc(var(--header-height) * var(--ui-scale, 1)); }
+html { scroll-padding-top: calc(var(--header-height) * var(--ui-scale, 1)); }
 body { margin: 0; background: var(--color-surface); overflow-x: clip; }
 #app { min-height: 100svh; }
 .pg { min-height: 100svh; display: flex; flex-direction: column; }

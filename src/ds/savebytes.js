@@ -1073,7 +1073,7 @@ function makeSaveBytes() {
         lite ? null : h("span", { className: "sb-converge__guide", "aria-hidden": "true", style: { "--g": 2 } }),
         rings,
         nodes,
-        h("span", { className: "sb-converge__core", style: { "--i": n } }, p.core || h(Icon, { name: set === "work" ? "layers" : "heart", size: 28, strokeWidth: 2 }))),
+        h("span", { className: "sb-converge__core", style: { "--i": n } }, p.core || h(Mark, { size: 34, tone: set === "work" ? undefined : "health" }))),
       canReplay ? h(TextButton, { icon: "replay", className: "sb-converge__replay", onClick: function () { setRun(run + 1); } }, p.replayLabel || "Send another wave") : null);
   }
   /* ---------- Marketing website: multi-product pieces ---------- */
@@ -1092,7 +1092,7 @@ function makeSaveBytes() {
   };
   var PRODUCT_STATUS = { pilot: ["info", "Pilot"], draft: ["neutral", "Draft"], soon: ["neutral", "Coming soon"], beta: ["info", "Beta"] };
   var SITE_PRODUCTS = [
-    { title: "Care", items: [{ name: "SaveBytes Health", line: "Records, prescriptions and bills for small clinics", href: "/health", icon: "heart" }] },
+    { title: "Care", items: [{ name: "SaveBytes Health", line: "Records, prescriptions and bills for small clinics", href: "/health", icon: "heart", mark: "health" }] },
     { title: "Money", items: [] },
     { title: "People", items: [] }
   ];
@@ -1115,7 +1115,7 @@ function makeSaveBytes() {
           h("h3", { className: "sb-ppanel__group" }, g.title),
           g.items.length ? g.items.map(function (it) {
             return h("a", { key: it.name, className: "sb-ppanel__item", href: it.href || "#" },
-              h("span", { className: "sb-ppanel__icon", "aria-hidden": "true" }, h(Icon, { name: it.icon || "layers", size: 18 })),
+              h("span", { className: "sb-ppanel__icon", "aria-hidden": "true" }, it.mark ? h(Mark, { size: 18, tone: it.mark }) : h(Icon, { name: it.icon || "layers", size: 18 })),
               h("span", { className: "sb-ppanel__text" },
                 h("span", { className: "sb-ppanel__name" }, it.name, h(ProductStatus, { status: it.status })),
                 h("span", { className: "sb-ppanel__line" }, it.line)));
@@ -1171,6 +1171,7 @@ function makeSaveBytes() {
             }, l.label);
           })),
         h("div", { className: "sb-siteheader__end" },
+          p.tools || null,
           p.signIn ? h(Button, { variant: "quiet" }, p.signIn) : null,
           h("span", { className: "sb-siteheader__cta" }, cta),
           h("button", { type: "button", className: "sb-iconbtn sb-siteheader__burger", "aria-label": menu ? "Close menu" : "Open menu", "aria-expanded": menu ? "true" : "false", onClick: function () { setMenu(!menu); } }, h(Icon, { name: menu ? "x" : "menu", size: 20 })))),
@@ -1191,7 +1192,7 @@ function makeSaveBytes() {
     var Tag = p.href && p.status !== "soon" ? "a" : "div";
     return h(Tag, { className: cx("sb-pcard", !p.name && "sb-pcard--empty"), href: Tag === "a" ? p.href : undefined, "data-flavour": "consumer" },
       h("span", { className: "sb-pcard__top" },
-        h("span", { className: "sb-pcard__icon", "aria-hidden": "true" }, h(Icon, { name: p.icon || "layers", size: 20 })),
+        h("span", { className: "sb-pcard__icon", "aria-hidden": "true" }, p.mark ? h(Mark, { size: 22, tone: p.mark }) : h(Icon, { name: p.icon || "layers", size: 20 })),
         p.group ? h("span", { className: "sb-pcard__group" }, p.group) : null,
         h(ProductStatus, { status: p.status })),
       h("span", { className: "sb-pcard__name" }, p.name || "Next product"),
@@ -1233,7 +1234,7 @@ function makeSaveBytes() {
       h(TextButton, { icon: copied ? "check" : "link", onClick: function () { if (navigator.clipboard && p.url) navigator.clipboard.writeText(p.url).then(function () { setCopied(true); }); } }, copied ? "Link copied" : "Copy link"));
   }
   function LaunchPage(p) {
-    return h("div", { className: "sb-root sb-site sb-stage sb-launch", "data-flavour": "consumer", "data-theme": "light" },
+    return h("div", { className: "sb-root sb-site sb-stage sb-launch", "data-flavour": "consumer" },
       h("div", { className: "sb-container sb-launch__top" },
         h("a", { className: "sb-launch__back", href: p.hubHref || "/launches" }, h(Icon, { name: "arrowLeft", size: 16 }), p.hubLabel || "All launches"),
         h("span", { className: "sb-launch__meta" }, p.date ? h("time", { dateTime: p.date }, p.dateLabel || p.date) : null, h(ProductStatus, { status: p.status }))),
@@ -1371,18 +1372,23 @@ function makeSaveBytes() {
   function Mark(p) {
     var idState = useState(function () { markSeq += 1; return "sbm" + markSeq; }), id = idState[0];
     var size = p.size || 28;
+    var health = p.tone === "health";
     return h("svg", { viewBox: "-1 -1 50 50", width: size, height: size, "aria-hidden": p.label ? undefined : "true", role: p.label ? "img" : undefined, "aria-label": p.label, focusable: "false", className: cx("sb-mark", p.className), style: { display: "block", flex: "none" } },
       h("defs", null,
         h("clipPath", { id: id + "c" }, h("rect", { width: 48, height: 48, rx: 16 })),
         h("mask", { id: id + "m", maskUnits: "userSpaceOnUse", x: -8, y: -8, width: 64, height: 64 },
           h("rect", { x: -8, y: -8, width: 64, height: 64, fill: "white" }),
           h("path", { d: "M34 -8C34 24 14 24 14 56", fill: "none", stroke: "black", strokeWidth: 5 }))),
-      h("g", { clipPath: "url(#" + id + "c)", mask: "url(#" + id + "m)", fill: "currentColor" },
-        h("path", { d: "M-8 -8H34C34 24 14 24 14 56H-8Z" }),
-        h("path", { d: "M56 -8H34C34 24 14 24 14 56H56Z" })));
+      h("g", { clipPath: "url(#" + id + "c)", mask: "url(#" + id + "m)", fill: health ? undefined : "currentColor" },
+        h("path", { d: "M-8 -8H34C34 24 14 24 14 56H-8Z", fill: health ? "var(--color-brand, #2F5BFF)" : undefined }),
+        h("path", { d: "M56 -8H34C34 24 14 24 14 56H56Z", fill: health ? "var(--color-health, #0E7C66)" : undefined })));
   }
   function MarkLogo(p) {
-    return h("a", { href: p.href || "/", className: "sb-marklogo", "aria-label": (p.name || "SaveBytes") + " home" }, h(Mark, { size: 18 }), h("span", null, p.name || "SaveBytes"));
+    var name = p.name || "SaveBytes";
+    var health = p.tone === "health" || name === "SaveBytes Health";
+    return h("a", { href: p.href || (health ? "/health" : "/"), className: "sb-marklogo", "aria-label": name + " home" },
+      h(Mark, { size: 18, tone: health ? "health" : undefined }),
+      health ? h("span", null, "SaveBytes ", h("span", { style: { color: "var(--color-health, #0E7C66)" } }, "Health")) : h("span", null, name));
   }
 
   /* Signal field: 8 tiles on an inner ring, 10 fainter ones further out, then 10 bare icons fading into the page. */
@@ -1406,36 +1412,213 @@ function makeSaveBytes() {
     work: "Calendars, receipts, messages and forms from a working day gathering around SaveBytes",
     clinic: "Appointments, prescriptions, lab reports, payments and WhatsApp messages gathering around SaveBytes Health"
   };
-  /* A wave grows at an even pace: 400u across at scale .2, 4400u across at scale 11, over --duration-ripple * 3.4 (4760 ms).
-     So it reaches a tile D units from the centre after about 2.2 * D - 88 ms; the tile is nudged just before. */
-  var WAVE_MS_PER_U = 2.2;
+  /* The water is real: the 2D wave equation on a small grid behind the field, drawn as a lit surface (bright on the
+     side of a ripple that faces the light, dark on the other). The tiles are solid and float: the ripple bends round them
+     and bounces back, and each tile rocks, and lights up on the side the water meets it. One ripple at a time: a drop
+     falls at the logo every WAVE_EVERY ms, once the last ripple has gone. A tile rises when pointed at. Returns { pulse, stop }. */
+  var WAVE_EVERY = 7000, WAVE_CELL = 2.5, WAVE_SPEED = 125, WAVE_COURANT = 0.6;
+  function startWaves(canvas, field) {
+    var ctx = canvas.getContext("2d"), small = document.createElement("canvas"), sctx = small.getContext("2d"), sharp = 1;
+    if (!ctx || !sctx) return { pulse: function () {}, stop: function () {} };
+    var dt = WAVE_COURANT * WAVE_CELL / WAVE_SPEED, C2 = WAVE_COURANT * WAVE_COURANT;
+    var W = 0, H = 0, now, before, next, open, wall, keep, lift, tiles = [], img, light = [0, 0, 0], shade = [0, 0, 0], gain = 1;
+    var t = 0, drops = [], sinceLast = 0, wait = 900, acc = 0, last = 0, raf = 0, seen = true, dead = false;
+    var hero = field.closest(".sb-sighero") || field, over = null;
+
+    function rgb(colour) {
+      var one = document.createElement("canvas"); one.width = one.height = 1;
+      var o = one.getContext("2d"); o.fillStyle = colour; o.fillRect(0, 0, 1, 1);
+      return o.getImageData(0, 0, 1, 1).data;
+    }
+    function readInk() {
+      var cs = getComputedStyle(canvas);
+      gain = parseFloat(cs.getPropertyValue("--wave-gain")) || 1;
+      light = rgb(cs.color); shade = rgb(cs.borderTopColor);
+    }
+    function build() {
+      var w = Math.round(canvas.clientWidth / WAVE_CELL), hh = Math.round(canvas.clientHeight / WAVE_CELL);
+      if (w < 8 || hh < 8) { W = 0; return; }
+      W = w; H = hh; small.width = W; small.height = H;
+      sharp = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(W * WAVE_CELL * sharp); canvas.height = Math.round(H * WAVE_CELL * sharp);
+      var N = W * H, x, y, i;
+      now = new Float32Array(N); before = new Float32Array(N); next = new Float32Array(N);
+      open = new Float32Array(N).fill(1); wall = new Float32Array(N); keep = new Float32Array(N); lift = new Float32Array(N);
+      img = sctx.createImageData(W, H); drops = []; over = null;
+      var cx0 = W / 2, cy0 = H / 2, fw = field.clientWidth, fh = field.clientHeight;
+      /* Solid, rounded tiles, a little smaller than drawn; draw() then cuts out their exact shape, so edges stay crisp */
+      tiles = [];
+      field.querySelectorAll(".sb-signal__node--inner, .sb-signal__node--outer").forEach(function (el) {
+        var size = el.offsetWidth; if (!size) return;
+        var tx = cx0 + (el.offsetLeft - fw / 2) / WAVE_CELL, ty = cy0 + (el.offsetTop - fh / 2) / WAVE_CELL;
+        var half = size / 2 / WAVE_CELL - 1.6, r = Math.min(half, 16 / WAVE_CELL), edge = [];
+        for (var yy = Math.floor(ty - half - 3); yy <= ty + half + 3; yy++) for (var xx = Math.floor(tx - half - 3); xx <= tx + half + 3; xx++) {
+          if (xx < 1 || yy < 1 || xx >= W - 1 || yy >= H - 1) continue;
+          var qx = Math.max(Math.abs(xx + 0.5 - tx) - half + r, 0), qy = Math.max(Math.abs(yy + 0.5 - ty) - half + r, 0);
+          var d = Math.sqrt(qx * qx + qy * qy) - r;
+          if (d <= 0) open[yy * W + xx] = 0;
+          else if (d < 1.6) edge.push([yy * W + xx, (xx + 0.5 - tx) / half, (yy + 0.5 - ty) / half]);
+        }
+        tiles.push({ el: el, edge: edge, cx: tx * WAVE_CELL, cy: ty * WAVE_CELL, size: size, r: parseFloat(getComputedStyle(el.firstChild).borderRadius) || 0,
+          e: 0, gx: 0, gy: 0, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, still: true });
+      });
+      var sponge = 26;
+      for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+        i = y * W + x;
+        var m = Math.min(x, y, W - 1 - x, H - 1 - y), q = m < sponge ? 1 - m / sponge : 0;
+        keep[i] = 1 - 0.0075 - 0.12 * q * q;
+        if (x && y && x < W - 1 && y < H - 1) {
+          /* A wall gives a cell its own height back: that is the bounce */
+          wall[i] = (4 - open[i - 1] - open[i + 1] - open[i - W] - open[i + W]) * 2 / 3 +
+            (4 - open[i - W - 1] - open[i - W + 1] - open[i + W - 1] - open[i + W + 1]) / 6;
+          /* and a tile soaks up part of each hit, so the water is calm again before the next drop */
+          if (wall[i]) keep[i] *= 0.86;
+        } else open[i] = 0;
+        /* A ripple flattens as it spreads; it is drawn a little stronger further out, so it can be followed to the edge */
+        lift[i] = 1 + Math.sqrt((x + 0.5 - cx0) * (x + 0.5 - cx0) + (y + 0.5 - cy0) * (y + 0.5 - cy0)) * WAVE_CELL / 130;
+      }
+      readInk();
+    }
+    /* A drop: the water dips and rises once, sending out a single ripple */
+    function spot(px, py, wide) {
+      var cells = [], cx = px / WAVE_CELL, cy = py / WAVE_CELL, k = Math.ceil(wide * 3);
+      for (var y = Math.floor(cy) - k; y <= cy + k; y++) for (var x = Math.floor(cx) - k; x <= cx + k; x++) {
+        if (x < 1 || y < 1 || x >= W - 1 || y >= H - 1) continue;
+        cells.push([y * W + x, Math.exp(-((x + 0.5 - cx) * (x + 0.5 - cx) + (y + 0.5 - cy) * (y + 0.5 - cy)) / (2 * wide * wide))]);
+      }
+      return cells;
+    }
+    function drop(cells, size) { drops.push({ cells: cells, size: size, from: t }); }
+    function step() {
+      var i, k, j, y, end;
+      for (k = drops.length - 1; k >= 0; k--) {
+        var o = drops[k], a = t - o.from;
+        if (a > 0.5) { drops.splice(k, 1); continue; }
+        var q = (a - 0.25) / 0.062, f = -o.size * q * Math.exp(-q * q / 2);
+        for (j = 0; j < o.cells.length; j++) { now[o.cells[j][0]] += f * o.cells[j][1]; before[o.cells[j][0]] += f * o.cells[j][1]; }
+      }
+      for (y = 1; y < H - 1; y++) for (i = y * W + 1, end = i + W - 2; i < end; i++) {
+        var u = now[i];
+        var lap = (now[i - 1] + now[i + 1] + now[i - W] + now[i + W]) * 2 / 3 +
+          (now[i - W - 1] + now[i - W + 1] + now[i + W - 1] + now[i + W + 1]) / 6 - (10 / 3 - wall[i]) * u;
+        next[i] = open[i] * keep[i] * (u + (u - before[i]) + C2 * lap);
+      }
+      var old = before; before = now; now = next; next = old; t += dt;
+    }
+    function surface(f) {
+      var d = img.data, y, i, end, j;
+      for (y = 1; y < H - 1; y++) for (i = y * W + 1, end = i + W - 2, j = i * 4; i < end; i++, j += 4) {
+        if (!open[i]) { d[j + 3] = 0; continue; }
+        var u = before[i] + (now[i] - before[i]) * f;
+        /* the slope towards a light above and to the left */
+        var s = (open[i + 1] ? now[i + 1] : u) - (open[i - 1] ? now[i - 1] : u), v = (open[i + W] ? now[i + W] : u) - (open[i - W] ? now[i - W] : u);
+        var a = (0.5 * u + 0.42 * s + 0.62 * v) * lift[i] * gain;
+        if (a > 0) { a = a * a / (a + 0.16); d[j] = light[0]; d[j + 1] = light[1]; d[j + 2] = light[2]; }
+        else { a = a * a / (0.2 - a); d[j] = shade[0]; d[j + 1] = shade[1]; d[j + 2] = shade[2]; }
+        d[j + 3] = a > 0.92 ? 235 : a * 255;
+      }
+      sctx.putImageData(img, 0, 0);
+      ctx.setTransform(sharp, 0, 0, sharp, 0, 0); ctx.globalCompositeOperation = "copy";
+      ctx.imageSmoothingQuality = "high"; ctx.drawImage(small, 0, 0, W * WAVE_CELL, H * WAVE_CELL);
+      ctx.globalCompositeOperation = "destination-out"; ctx.beginPath();
+      tiles.forEach(function (o) {
+        var z = o.size * (1 + o.z) - 1, a = o.cx + o.x - z / 2, b = o.cy + o.y - z / 2;
+        if (ctx.roundRect) ctx.roundRect(a, b, z, z, o.r); else ctx.rect(a, b, z, z);
+      });
+      ctx.fill();
+    }
+    function float(sec) {
+      tiles.forEach(function (o) {
+        var sum = 0, x = 0, y = 0, top = 0, k, v;
+        for (k = 0; k < o.edge.length; k++) { v = now[o.edge[k][0]]; x += v * o.edge[k][1]; y += v * o.edge[k][2]; v = Math.abs(v); sum += v; if (v > top) top = v; }
+        var n = o.edge.length || 1, hit = Math.min(1, top * 3.6), mine = o === over;
+        if (mine) hit = Math.max(hit, 0.75);
+        o.e += (hit - o.e) * Math.min(1, sec * (hit > o.e ? 9 : 1.6));
+        if (sum > 0.02 * n) { var g = Math.min(1, sec * 5); o.gx += (Math.max(-1, Math.min(1, x / sum * 2)) - o.gx) * g; o.gy += (Math.max(-1, Math.min(1, y / sum * 2)) - o.gy) * g; }
+        /* A float on a spring: higher water on one side pushes the tile to the other, and lifts it */
+        o.vx += (-x / n * 2600 - o.x * 70 - o.vx * 7) * sec; o.vy += (-y / n * 2600 - o.y * 70 - o.vy * 7) * sec;
+        o.vz += ((mine ? 0.07 : 0) * 90 + sum / n * 16 - o.z * 90 - o.vz * 9) * sec;
+        o.x += o.vx * sec; o.y += o.vy * sec; o.z += o.vz * sec;
+        o.x = Math.max(-6, Math.min(6, o.x)); o.y = Math.max(-6, Math.min(6, o.y)); o.z = Math.max(-0.05, Math.min(0.12, o.z));
+        var still = o.e < 0.01 && Math.abs(o.x) + Math.abs(o.y) < 0.05 && Math.abs(o.z) < 0.002;
+        if (still && o.still) return;
+        o.still = still;
+        var st = o.el.style;
+        st.setProperty("--e", still ? "0" : o.e.toFixed(3));
+        st.setProperty("--gx", (50 + o.gx * 50).toFixed(1) + "%"); st.setProperty("--gy", (50 + o.gy * 50).toFixed(1) + "%");
+        st.transform = still ? "" : "perspective(420px) translate(" + o.x.toFixed(2) + "px," + o.y.toFixed(2) + "px) rotateX(" + (-o.y * 3).toFixed(2) + "deg) rotateY(" + (o.x * 3).toFixed(2) + "deg) scale(" + (1 + o.z).toFixed(4) + ")";
+      });
+    }
+    function pulse() { if (W && (!t || sinceLast > 2500 || wait < WAVE_EVERY)) { drop(spot(W * WAVE_CELL / 2, H * WAVE_CELL / 2, 2.6), 1.2); sinceLast = 0; wait = WAVE_EVERY; } }
+    function point(e) {
+      if (!W || e.pointerType !== "mouse") return;
+      var box = canvas.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top; over = null;
+      tiles.forEach(function (o) { if (Math.abs(x - o.cx) < o.size / 2 && Math.abs(y - o.cy) < o.size / 2) over = o; });
+    }
+    function leave() { over = null; }
+    function frame(ms) {
+      raf = 0; if (dead || !seen) return;
+      var gone = last ? Math.min(ms - last, 50) : 16; last = ms;
+      if (W) {
+        sinceLast += gone; if (sinceLast >= wait) pulse();
+        acc += gone / 1000;
+        while (acc >= dt) { step(); acc -= dt; }
+        float(gone / 1000); surface(acc / dt);
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function run() { if (!raf && seen && !dead) { last = 0; raf = requestAnimationFrame(frame); } }
+    var sizes = window.ResizeObserver ? new ResizeObserver(build) : null;
+    if (sizes) { sizes.observe(canvas); sizes.observe(field); }
+    var sight = window.IntersectionObserver ? new IntersectionObserver(function (es) { seen = es[es.length - 1].isIntersecting; run(); }) : null;
+    if (sight) sight.observe(field);
+    var themes = new MutationObserver(readInk);
+    themes.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    hero.addEventListener("pointermove", point); hero.addEventListener("pointerleave", leave);
+    build(); run();
+    return { pulse: pulse, stop: function () {
+      dead = true; if (raf) cancelAnimationFrame(raf);
+      if (sizes) sizes.disconnect(); if (sight) sight.disconnect(); themes.disconnect();
+      hero.removeEventListener("pointermove", point); hero.removeEventListener("pointerleave", leave);
+      tiles.forEach(function (o) { o.el.style.removeProperty("--e"); o.el.style.transform = ""; });
+    } };
+  }
   function SignalField(p) {
     var lowState = useState(false), low = lowState[0], setLow = lowState[1];
-    var waveState = useState(0), wave = waveState[0], setWave = waveState[1];
+    var canvas = useRef(null), field = useRef(null), waves = useRef(null);
     useEffect(function () { setLow(lowEndDevice()); }, []);
     var lite = !!p.lite || low;
+    useEffect(function () {
+      if (lite || lowEndDevice() || !window.matchMedia) return;
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)");
+      function set() {
+        if (waves.current) { waves.current.stop(); waves.current = null; }
+        if (!still.matches && canvas.current && field.current) waves.current = startWaves(canvas.current, field.current);
+      }
+      set();
+      if (still.addEventListener) still.addEventListener("change", set);
+      return function () {
+        if (still.removeEventListener) still.removeEventListener("change", set);
+        if (waves.current) { waves.current.stop(); waves.current = null; }
+      };
+    }, [lite]);
     var set = p.set === "clinic" ? "clinic" : "work";
     var icons = p.icons || SIGNAL_SETS[set];
     var rings = [[220, 0.9, 100], [380, 0.55, 180], [560, 0.3, 260]];
-    /* The first time, tiles arrive with the first wave and are nudged by the second. Tapping the centre tile sends one more. */
-    var waves = wave === 0 ? [120, 900] : [0];
-    var nudgeStart = wave === 0 ? 900 : 0;
     return h("div", { className: "sb-signal-wrap" },
-      /* The waves sit outside the field's soft mask, so they can spread slowly across the whole hero. */
-      h("div", { className: cx("sb-signal__waves", lite && "sb-signal__waves--lite"), "data-set": set, "aria-hidden": "true" },
-        waves.map(function (d, i) { return h("span", { key: "w" + wave + "-" + i, className: "sb-signal__wave", style: { "--d": d + "ms" } }); })),
-      h("div", { className: cx("sb-signal", lite && "sb-signal--lite"), "data-set": set, "data-wave": wave % 2, role: "group", "aria-label": p.label || SIGNAL_LABELS[set] },
+      /* The waves sit outside the field's soft mask, with their own fade, so they can spread past the tiles. */
+      lite ? null : h("canvas", { ref: canvas, className: "sb-signal__waves", "data-set": set, "aria-hidden": "true" }),
+      h("div", { ref: field, className: cx("sb-signal", lite && "sb-signal--lite"), "data-set": set, role: "group", "aria-label": p.label || SIGNAL_LABELS[set] },
         h("span", { className: "sb-signal__halo", "aria-hidden": "true" }),
         rings.map(function (r, i) { return h("span", { key: "r" + i, className: "sb-signal__ring", "aria-hidden": "true", style: { "--r": r[0], "--o": r[1], "--d": r[2] + "ms" } }); }),
         SIGNAL_FIELD.map(function (n, i) {
           var len = n.dist || 1;
           return h("span", { key: i, className: "sb-signal__node sb-signal__node--" + n.tier, "aria-hidden": "true",
             style: { "--x": n.x, "--y": n.y, "--nx": (n.x / len).toFixed(2), "--ny": (n.y / len).toFixed(2), "--o": SIGNAL_OPACITY[n.tier],
-              "--d": (220 + Math.round(n.dist * 0.9)) + "ms", "--nd": Math.max(nudgeStart, nudgeStart + Math.round(n.dist * WAVE_MS_PER_U) - 340) + "ms" } },
+              "--d": (200 + Math.round(n.dist * 0.85)) + "ms" } },
             h("span", { className: "sb-signal__tile" }, h(Icon, { name: icons[i % icons.length], size: 24, strokeWidth: 1.5 })));
         }),
-        h("button", { type: "button", className: "sb-signal__core", "aria-label": p.coreLabel || "Send another wave", onClick: function () { setWave(function (w) { return w + 1; }); } },
-          p.core || (set === "clinic" ? h(Icon, { name: "heart", size: 48, strokeWidth: 1.75 }) : h(Mark, { size: 56 })))));
+        h("button", { type: "button", className: "sb-signal__core", "aria-label": p.coreLabel || "Send another wave", onClick: function () { if (waves.current) waves.current.pulse(); } },
+          p.core || (set === "clinic" ? h(Mark, { size: 56, tone: "health" }) : h(Mark, { size: 56 })))));
   }
   /* Hero typing: only the last word or two of a hero headline type themselves, once. With reduced motion,
      Data Saver or a cheap phone the whole line is simply there. typed: false for none, or the ending to type. */
@@ -1490,15 +1673,19 @@ function makeSaveBytes() {
     var lite = !!p.lite || low;
     var name = p.name || "SaveBytes Health";
     var t = useTypedEnd(name, p.typed, 1, 600);
-    return h("section", { className: cx("sb-prodhero", lite && "sb-prodhero--lite"), "data-flavour": "consumer" },
+    return h("section", { className: cx("sb-prodhero", p.scene && "sb-prodhero--scene", lite && "sb-prodhero--lite"), "data-flavour": "consumer" },
+      p.scene ? h("div", { className: "sb-prodhero__stage", "aria-hidden": "true", inert: "" }, p.scene) : null,
       p.screen ? h("div", { className: "sb-prodhero__stage", "aria-hidden": "true", inert: "" },
         h("div", { className: "sb-prodhero__screen", style: p.screenHeight ? { height: p.screenHeight } : undefined }, h("div", { "data-flavour": "clinic" }, p.screen))) : null,
       h("div", { className: "sb-container sb-prodhero__copy" },
         p.news ? h("a", { className: "sb-hero__news sb-prodhero__news sb-rise-in", href: p.news.href || "#", style: { "--d": "120ms" } },
           h("span", { className: "sb-announce__tag" }, p.news.tag || "New"), p.news.text, h(Icon, { name: "arrowRight", size: 14 })) : null,
-        h("h1", { className: cx("sb-prodhero__name sb-rise-in", t.chars.length && "sb-typed", t.done && "is-done"), style: { "--d": "200ms" } }, t.lead, typedChars(t)),
+        h("h1", { className: cx("sb-prodhero__name sb-rise-in", t.chars.length && "sb-typed", t.done && "is-done"), style: { "--d": "200ms", display: p.mark ? "inline-flex" : undefined, alignItems: p.mark ? "center" : undefined, gap: p.mark ? "0.28em" : undefined, flexWrap: p.mark ? "wrap" : undefined } },
+          p.mark ? h(Mark, { size: "0.78em", tone: p.mark }) : null,
+          p.mark === "health" && !t.chars.length && /\sHealth$/.test(name) ? h("span", null, name.slice(0, -6), h("span", { style: { color: "var(--color-health, #0E7C66)" } }, "Health")) : t.lead,
+          p.mark === "health" ? h("span", { style: { color: "var(--color-health, #0E7C66)" } }, typedChars(t)) : typedChars(t)),
         p.line ? h("p", { className: "sb-prodhero__line sb-rise-in", style: { "--d": "300ms" } }, p.line) : null,
-        h("div", { className: "sb-prodhero__cta sb-rise-in", style: { "--d": "400ms" } },
+        p.scene ? null : h("div", { className: "sb-prodhero__cta sb-rise-in", style: { "--d": "400ms" } },
           h(Button, { variant: "primary", icon: p.primary ? p.primaryIcon : "message" }, p.primary || "Message us on WhatsApp"),
           p.secondary ? h(Button, { variant: "secondary" }, p.secondary) : null)));
   }

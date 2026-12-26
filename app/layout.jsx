@@ -4,6 +4,7 @@ import '../src/ds/site.css';
 import '../src/site/extra.css';
 import { SiteProvider, SiteClicks } from '../src/site/pages';
 import { loadIndex } from '../src/site/load';
+import { BAR, THEME_SCRIPT } from '../src/site/theme';
 import { meta, SITE_URL, EMAIL } from '../src/site/meta';
 
 export const metadata = {
@@ -15,7 +16,13 @@ export const metadata = {
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
   },
 };
-export const viewport = { themeColor: '#ffffff', colorScheme: 'light' };
+export const viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: BAR.light },
+    { media: '(prefers-color-scheme: dark)', color: BAR.dark },
+  ],
+  colorScheme: 'light dark',
+};
 
 const orgLd = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'SaveBytes', url: SITE_URL, logo: SITE_URL + '/apple-touch-icon.png',
@@ -24,12 +31,13 @@ const orgLd = {
   sameAs: ['https://www.linkedin.com/in/ankit-singh-72b744225/', 'https://www.instagram.com/advaiticc', 'https://x.com/singhankitt_'],
 };
 
-/* Light only, as the design: the page is always drawn with the light theme. */
+/* Drawn light; the script in <head> puts the visitor's theme on <html> before the first paint (src/site/theme.js). */
 export default async function RootLayout({ children }) {
   const index = await loadIndex();
   return (
-    <html lang="en-IN" data-theme="light">
+    <html lang="en-IN" data-theme="light" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <link rel="preload" href="/fonts/IBMPlexSans-400-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
       <body>

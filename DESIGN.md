@@ -106,7 +106,7 @@ components:
 
 The site is a clear sign in a calm building: one statement, then a directory of where to go. Every page opens the same way (a large left-aligned statement, one plain line under it, at most one action) and then either points somewhere or says what it needs to in a two-column block. Nothing decorates; legibility, rhythm and the one blue action carry the whole system.
 
-Density is low and the scale contrast is high: a display line up to 6rem against 1.125rem body, with generous section gaps. Light only, one ground, one ink and one grey tone step. The grey step has a single meaning: a panel you can go into. The site grows by registry entries (products, writing), never by new layouts.
+Density is low and the scale contrast is high: a display line up to 6rem against 1.125rem body, with generous section gaps. Light and dark, each with one ground, one ink and one tone step. The grey step has a single meaning: a panel you can go into. The site grows by registry entries (products, writing), never by new layouts.
 
 The world rejects the split hero with a product shot, the row of feature cards, gradients, glass and resting shadows.
 
@@ -139,7 +139,7 @@ A near-monochrome signage palette: white, near-black and one cool grey step, wit
 ### Named Rules
 **The One Blue Rule.** SaveBytes blue appears on the logo and on one action per screen. Nothing else is blue at rest: not links, not headings, not icons, not panels.
 
-**The Light Only Rule.** There is no dark theme. The only dark surface is the footer.
+**The Two Themes Rule.** The site follows the visitor's device, light or dark, until they press the button in the header; their choice is then kept. Both themes come from the design tokens (src/ds/tokens.css): never write a colour that only works in one. The footer is dark in both.
 
 ## Typography
 
@@ -266,4 +266,4 @@ On the home page, after the splash: the statement flips in, the lead and actions
 - **Don't** put more than one picture on a page.
 - **Don't** put non-interactive content in a panel.
 - **Don't** alter, recolour or animate the logo (the splash is the one exception).
-- **Don't** add a dark theme.
+- **Don't** hard-code a colour; it will be wrong in one of the two themes.

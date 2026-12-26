@@ -20,3 +20,46 @@
 .pg-yt__play small { color: var(--color-text-secondary); font-size: max(12px, calc(13px * var(--ui-scale, 1))); font-weight: 400; }
 .pg-yt__play:hover svg circle { opacity: .9; }
 .pg-yt__play:focus-visible { outline: 2px solid var(--color-focus, var(--color-brand)); outline-offset: -4px; border-radius: var(--radius-lg); }
+
+/* Light and dark (src/site/theme.js). The header button shows where a press takes you: a moon in light, a sun in dark. */
+.pg-theme__sun, [data-theme="dark"] .pg-theme__moon { display: none; }
+[data-theme="dark"] .pg-theme__sun { display: block; }
+/* The clinic's letter in the app pictures sits on the brand blue, which is pale in dark. */
+[data-theme="dark"] .sb-switcher__logo { color: var(--color-on-brand); }
+
+/* The Health hero's scene (LiveVisit in pages.js): a visit note close up, tilted away, sharp where people are writing
+   and softer towards the far edges. */
+.pg-live { position: absolute; inset: 0; perspective: 4000px; --nurse: var(--color-health); --doctor: var(--color-brand); animation: sb-fade-in 1400ms var(--ease-out) both; }
+.pg-live::after { content: ""; position: absolute; inset: 0; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  -webkit-mask-image: radial-gradient(ellipse 46% 52% at 50% 56%, transparent 45%, black 100%); mask-image: radial-gradient(ellipse 46% 52% at 50% 56%, transparent 45%, black 100%); }
+.pg-live__page { position: absolute; left: 50%; top: 50%; width: 1320px; margin: -640px 0 0 -430px; transform: rotateX(47deg) rotateY(31deg) rotate(324deg); transform-origin: 40% 50%;
+  color: var(--color-text-secondary); font: 400 30px/46px var(--font-sans); letter-spacing: -0.01em; transition: opacity 600ms var(--ease-out); }
+.pg-live.is-turning .pg-live__typed { opacity: 0; }
+.pg-live__typed { transition: opacity 500ms var(--ease-out); }
+.pg-live p { margin: 0 0 36px; }
+.pg-live h4 { margin: 34px 0 6px; color: var(--color-text-muted); font: 500 22px/32px var(--font-sans); }
+.pg-live__line { min-height: 46px; color: var(--color-text); white-space: nowrap; }
+.pg-live__who { display: flex; align-items: center; gap: 28px; margin-bottom: 30px; }
+.pg-live__who b { color: var(--color-text); font-weight: 600; font-size: 38px; }
+.pg-live__stage { padding: 0 18px; border-radius: 99px; background: var(--color-brand-soft); color: var(--color-brand-ink); font-size: 24px; }
+.pg-live__table, .pg-live__rx { border: 1px solid var(--color-line); border-radius: 18px; background: var(--color-surface-subtle); box-shadow: var(--shadow-lg); }
+.pg-live__row { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr; border-top: 1px solid var(--color-line); min-height: 72px; align-items: center; }
+.pg-live__row > span { padding: 0 30px; }
+.pg-live__row > span:nth-child(2) { color: var(--color-text); }
+.pg-live__row--head { border-top: 0; font-weight: 500; }
+.pg-live__row .pg-live__flag { color: var(--color-flag-high); font-weight: 500; }
+.pg-live__ink { padding: 5px 0; border-radius: 4px; }
+.pg-live__typed--nurse .pg-live__ink { background: color-mix(in oklch, var(--nurse) 20%, transparent); }
+.pg-live__typed--doctor .pg-live__ink { background: color-mix(in oklch, var(--doctor) 20%, transparent); }
+.pg-live__caret { position: relative; display: inline-block; width: 3px; height: 42px; margin-right: -3px; vertical-align: -9px; background: var(--who); }
+.pg-live__typed--nurse { --who: var(--nurse); }
+.pg-live__typed--doctor { --who: var(--doctor); }
+.pg-live__caret b { position: absolute; left: 0; bottom: 100%; padding: 0 16px; border-radius: 14px 14px 14px 0; background: var(--who); color: var(--color-on-brand); font: 500 24px/42px var(--font-sans); white-space: nowrap; transition: opacity 400ms var(--ease-out); }
+.pg-live__caret.is-idle b { opacity: .55; }
+.pg-live__rx { padding: 20px 30px; }
+.pg-live__med { display: flex; gap: 24px; font: 400 27px/52px var(--font-mono); white-space: nowrap; }
+.pg-live__med b { color: var(--color-brand); font-weight: 500; }
+.pg-live__med i { color: var(--color-health); font-style: normal; }
+@media (max-width: 1023px) { .pg-live__page { margin: -700px 0 0 -520px; scale: .8; } }
+@media (max-width: 640px) { .pg-live__page { margin: -600px 0 0 -460px; scale: .55; } .pg-live::after { -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: reduce) { .pg-live, .pg-live__page { animation: none; } }

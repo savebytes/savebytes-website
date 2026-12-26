@@ -508,15 +508,16 @@
 .sb-hero__visual { margin-top: calc(48px * var(--ui-scale, 1)); }
 .sb-converge { position: relative; display: grid; justify-items: center; gap: calc(12px * var(--ui-scale, 1)); }
 .sb-converge__stage { position: relative; width: 100%; max-width: 880px; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); }
-.sb-converge__glow { position: absolute; inset: 0; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-brand) 16%, transparent), transparent); opacity: .9; pointer-events: none; }
-.sb-converge__guide { position: absolute; left: 50%; top: 50%; width: calc(var(--g) * 34%); aspect-ratio: 1; border: 1px solid var(--color-line); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-.sb-converge__ring { position: absolute; left: 50%; top: 50%; width: 96%; aspect-ratio: 1; margin: -48% 0 0 -48%; border: 1px solid color-mix(in oklch, var(--color-brand) 45%, transparent); border-radius: 50%; opacity: 0; transform: scale(.15);
+.sb-converge__glow { position: absolute; inset: 0; background: radial-gradient(closest-side, color-mix(in oklch, var(--color-brand) 7%, transparent), transparent 68%); opacity: .85; pointer-events: none; }
+.sb-converge__guide { position: absolute; left: 50%; top: 50%; width: calc(var(--g) * 34%); aspect-ratio: 1; border: 1px solid var(--color-line); border-radius: 50%; transform: translate(-50%, -50%); opacity: .65; pointer-events: none; }
+.sb-converge__ring { position: absolute; left: 50%; top: 50%; width: 96%; aspect-ratio: 1; margin: -48% 0 0 -48%; border: 1px solid color-mix(in oklch, var(--color-brand) 22%, transparent); border-radius: 50%; opacity: 0; transform: scale(.15);
   animation: sb-ripple var(--duration-ripple) var(--ease-expo) both; animation-delay: calc(var(--duration-settle) * .5 + var(--w) * 280ms); }
 .sb-converge__tile { position: absolute; display: grid; place-items: center; width: calc(48px * var(--ui-scale, 1)); height: calc(48px * var(--ui-scale, 1)); border: 1px solid var(--color-line); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); color: var(--color-text-secondary); transform: translate(-50%, -50%);
   animation: sb-settle var(--duration-settle) var(--ease-expo) both; animation-delay: calc(var(--i) * var(--duration-stagger)); }
-.sb-converge__core { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: calc(72px * var(--ui-scale, 1)); height: calc(72px * var(--ui-scale, 1)); border: 1px solid color-mix(in oklch, var(--color-brand) 50%, transparent); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-brand); transform: translate(-50%, -50%);
+.sb-converge__core { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: calc(64px * var(--ui-scale, 1)); height: calc(64px * var(--ui-scale, 1)); border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--color-brand); transform: translate(-50%, -50%);
+  filter: drop-shadow(0 8px 20px color-mix(in oklch, var(--color-brand) 16%, transparent));
   animation: sb-settle var(--duration-settle) var(--ease-expo) both; animation-delay: calc(var(--i) * var(--duration-stagger)); }
-.sb-converge__core::after { content: ""; position: absolute; inset: calc(-12px * var(--ui-scale, 1)); border-radius: inherit; box-shadow: 0 0 32px color-mix(in oklch, var(--color-brand) 35%, transparent); opacity: 1; animation: sb-fade-in var(--duration-settle) var(--ease-expo) both; animation-delay: calc(var(--duration-settle) + var(--i) * var(--duration-stagger)); pointer-events: none; }
+.sb-converge__core svg { width: 100%; height: 100%; }
 .sb-converge__replay { justify-self: center; }
 @keyframes sb-settle { from { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx, 0), var(--dy, 0)) scale(.92); } to { opacity: 1; transform: translate(-50%, -50%); } }
 @keyframes sb-ripple { 0% { opacity: .5; transform: scale(.15); } 100% { opacity: 0; transform: scale(1); } }
@@ -694,68 +695,63 @@ a.sb-btn { text-decoration: none; }
   .sb-hero h1 { font-size: max(12px, calc(32px * var(--ui-scale, 1))); line-height: calc(38px * var(--ui-scale, 1)); letter-spacing: -0.015em; }
 }
 
-/* ---------- Signal hero (from savebytes.in, 18 Dec 2026): a field of the day's work gathering around the SaveBytes tile, then the statement. Plays once and settles. Transform and opacity only. ---------- */
-.sb-sighero { padding: calc(var(--space-3) * var(--ui-scale, 1)) 0 calc(var(--space-14) * var(--ui-scale, 1)); overflow: hidden; }
+/* ---------- Signal hero (from savebytes.in, 18 Dec 2026): a field of the day's work gathering around the SaveBytes tile, then the statement. The field gathers once; the waves keep coming. ---------- */
+.sb-sighero { padding: calc(var(--space-10) * var(--ui-scale, 1)) 0 calc(var(--space-16) * var(--ui-scale, 1)); overflow: hidden; }
 .sb-sighero .sb-container { display: grid; justify-items: center; text-align: center; }
 .sb-signal-wrap { width: 100%; container-type: inline-size; }
 .sb-signal { position: relative; width: min(100%, calc(var(--u) * 1240)); margin-inline: auto;
   --u: min(calc(1px * var(--ui-scale, 1)), calc(100cqi / 1240), calc(38svh / 460)); --v: var(--u);
-  height: calc(var(--v) * 450);
+  height: calc(var(--v) * 520);
   -webkit-mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, black 64%, transparent 100%);
   mask-image: radial-gradient(ellipse 50% 52% at 50% 50%, black 64%, transparent 100%); }
-.sb-signal__halo { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 620); aspect-ratio: 1; translate: -50% -50%; border-radius: var(--radius-full);
-  background: radial-gradient(closest-side, color-mix(in oklch, var(--color-brand) 13%, transparent), color-mix(in oklch, var(--color-brand) 4%, transparent) 55%, transparent);
+.sb-signal__halo { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 540); aspect-ratio: 1; translate: -50% -50%; border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, color-mix(in oklch, var(--color-brand) 7%, transparent), color-mix(in oklch, var(--color-brand) 2%, transparent) 55%, transparent);
   animation: sb-sig-fade var(--duration-ripple) var(--ease-out) both; }
-.sb-signal[data-set="clinic"] .sb-signal__halo { background: radial-gradient(closest-side, color-mix(in oklch, var(--color-health) 13%, transparent), color-mix(in oklch, var(--color-health) 4%, transparent) 55%, transparent); }
+.sb-signal[data-set="clinic"] .sb-signal__halo { background: radial-gradient(closest-side, color-mix(in oklch, var(--color-health) 7%, transparent), color-mix(in oklch, var(--color-health) 2%, transparent) 55%, transparent); }
 .sb-signal__ring { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * var(--r)); aspect-ratio: 1; translate: -50% -50%; border-radius: var(--radius-full);
   border: 1px solid var(--color-line); opacity: var(--o); animation: sb-sig-fade-to var(--duration-ripple) var(--ease-out) both; animation-delay: var(--d); }
-/* A wave is a soft band of light, not a hard line. It leaves the centre tile slowly, at an even pace, and spreads past the field's edge across the whole hero, fading as it goes. */
+/* The waves: a canvas behind the field (startWaves in savebytes.js), fading out before the hero's edges. Its colour is the water's. */
 .sb-sighero { isolation: isolate; }
 .sb-signal-wrap { position: relative; }
-.sb-signal__waves { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: -1; pointer-events: none;
-  --u: min(calc(1px * var(--ui-scale, 1)), calc(100cqi / 1240), calc(38svh / 460)); --tint: var(--color-brand); }
-.sb-signal__waves[data-set="clinic"] { --tint: var(--color-health); }
-.sb-signal__wave { position: absolute; left: 0; top: 0; width: calc(var(--u) * 400); aspect-ratio: 1; translate: -50% -50%; border-radius: var(--radius-full);
-  background: radial-gradient(closest-side, transparent 82%, color-mix(in oklch, var(--tint) 4%, transparent) 92%, color-mix(in oklch, var(--tint) 11%, transparent) 98%, transparent 100%);
-  opacity: 0; transform: scale(.2); will-change: transform, opacity;
-  animation: sb-sig-wave calc(var(--duration-ripple) * 3.4) linear both; animation-delay: var(--d); }
-@keyframes sb-sig-wave { 0% { opacity: 0; transform: scale(.2); } 8% { opacity: 1; } 45% { opacity: .45; } 100% { opacity: 0; transform: scale(7.5); } }
+.sb-signal__waves { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(100vw, calc(1500px * var(--ui-scale, 1))); height: calc(100% + 150px * var(--ui-scale, 1)); z-index: -1; pointer-events: none;
+  color: var(--color-brand); border: 0 solid var(--blue-300); --wave-gain: 1.15;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent), linear-gradient(to bottom, transparent, black 16%, black 80%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, black 18%, black 82%, transparent), linear-gradient(to bottom, transparent, black 16%, black 80%, transparent); mask-composite: intersect; }
+.sb-signal__waves[data-set="clinic"] { color: var(--color-health); }
+[data-theme="dark"] .sb-signal__waves { color: #dfe8ff; border-color: #040b16; --wave-gain: 1.5; }
 
-/* When a wave reaches a tile, the tile is pushed outward a little and its edge catches the light. */
-.sb-signal__node { position: absolute; left: calc(50% + var(--x) * var(--u)); top: calc(50% + var(--y) * var(--v)); translate: -50% -50%;
-  animation: sb-sig-nudge-a calc(var(--duration-settle) * 1.2) var(--ease-out) both; animation-delay: var(--nd); }
-.sb-signal[data-wave="1"] .sb-signal__node { animation-name: sb-sig-nudge-b; }
-@keyframes sb-sig-nudge-a { 0%, 100% { transform: none; } 35% { transform: translate(calc(var(--nx) * 5px * var(--ui-scale, 1)), calc(var(--ny) * 5px * var(--ui-scale, 1))) scale(1.04); } }
-@keyframes sb-sig-nudge-b { 0%, 100% { transform: none; } 35% { transform: translate(calc(var(--nx) * 5px * var(--ui-scale, 1)), calc(var(--ny) * 5px * var(--ui-scale, 1))) scale(1.04); } }
+/* --e is how hard the water is pressing on the tile now (0 to 1), --gx and --gy where. */
+.sb-signal__node { position: absolute; left: calc(50% + var(--x) * var(--u)); top: calc(50% + var(--y) * var(--v)); translate: -50% -50%; --e: 0; --gx: 50%; --gy: 50%; }
 .sb-signal__tile { position: relative; display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: var(--radius-lg);
-  border: 1px solid var(--color-line); background: linear-gradient(to bottom, var(--color-surface), var(--color-surface-subtle)); color: var(--color-text-secondary); box-shadow: var(--shadow-sm);
+  background: radial-gradient(circle at var(--gx) var(--gy), color-mix(in oklch, var(--color-brand) calc(var(--e) * 14%), transparent), transparent 75%), linear-gradient(160deg, var(--color-surface-raised), var(--color-surface) 55%, var(--color-surface-subtle)); color: var(--color-text-secondary);
+  box-shadow: 0 1px 2px var(--tile-shade), 0 10px 22px -8px var(--tile-shade); --tile-shade: rgba(11,27,51,.12); --tile-top: var(--color-line); --tile-edge: var(--color-line-strong); --glow: var(--color-brand);
   opacity: var(--o); animation: sb-sig-arrive calc(var(--duration-settle) * 1.5) var(--ease-expo) both; animation-delay: var(--d); }
-.sb-signal__tile::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; border: 1px solid color-mix(in oklch, var(--color-brand) 45%, transparent);
-  opacity: 0; animation: sb-sig-glint-a calc(var(--duration-settle) * 1.5) var(--ease-out) both; animation-delay: var(--nd); pointer-events: none; }
-.sb-signal[data-set="clinic"] .sb-signal__tile::after { border-color: color-mix(in oklch, var(--color-health) 45%, transparent); }
-.sb-signal[data-wave="1"] .sb-signal__tile::after { animation-name: sb-sig-glint-b; }
-@keyframes sb-sig-glint-a { 0%, 100% { opacity: 0; } 25% { opacity: 1; } }
-@keyframes sb-sig-glint-b { 0%, 100% { opacity: 0; } 25% { opacity: 1; } }
+[data-theme="dark"] .sb-signal__tile { --tile-shade: rgba(0,0,0,.45); --tile-top: #4a5f7d; --tile-edge: #2a3b54; --glow: var(--color-text); }
+.sb-signal[data-set="clinic"] .sb-signal__tile { --glow: var(--color-health); }
+/* The tile's only edge: one even ring, lit from above, that brightens on the side the water touches. */
+.sb-signal__tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(circle at var(--gx) var(--gy), color-mix(in oklch, var(--glow) calc(var(--e) * 85%), transparent), transparent 80%), linear-gradient(to bottom, var(--tile-top), var(--tile-edge));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.sb-signal__tile svg { color: color-mix(in oklab, var(--color-text) calc(var(--e) * 100%), var(--color-text-secondary)); }
 .sb-signal__tile svg { width: 30%; height: 30%; }
 .sb-signal__node--inner { --size: clamp(calc(48px * var(--ui-scale, 1)), calc(var(--u) * 76), calc(76px * var(--ui-scale, 1))); }
 .sb-signal__node--outer { --size: clamp(calc(44px * var(--ui-scale, 1)), calc(var(--u) * 68), calc(68px * var(--ui-scale, 1))); }
-.sb-signal__node--outer .sb-signal__tile { box-shadow: none; background: color-mix(in oklch, var(--color-surface) 60%, transparent); }
 .sb-signal__node--glyph { --size: clamp(calc(32px * var(--ui-scale, 1)), calc(var(--u) * 44), calc(44px * var(--ui-scale, 1))); }
-.sb-signal__node--glyph .sb-signal__tile { border-color: transparent; background: transparent; box-shadow: none; }
+.sb-signal__node--glyph .sb-signal__tile { background: transparent; box-shadow: none; }
 .sb-signal__node--glyph .sb-signal__tile::after { display: none; }
 .sb-signal__node--glyph .sb-signal__tile svg { width: 52%; height: 52%; }
 .sb-signal__core { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center;
-  width: clamp(calc(80px * var(--ui-scale, 1)), calc(var(--u) * 124), calc(124px * var(--ui-scale, 1))); aspect-ratio: 1; border-radius: var(--radius-lg);
-  border: 1px solid color-mix(in oklch, var(--color-brand) 28%, var(--color-line)); background: var(--color-surface); color: var(--color-brand);
-  box-shadow: var(--shadow-md), 0 0 0 calc(6px * var(--ui-scale, 1)) color-mix(in oklch, var(--color-brand) 6%, transparent);
-  font: inherit; padding: 0; cursor: pointer; appearance: none; transition: scale var(--duration-fast) var(--ease-out);
+  width: clamp(calc(58px * var(--ui-scale, 1)), calc(var(--u) * 84), calc(84px * var(--ui-scale, 1))); aspect-ratio: 1; border-radius: var(--radius-lg);
+  border: 0; background: transparent; color: var(--color-brand); box-shadow: none;
+  filter: drop-shadow(0 8px 20px color-mix(in oklch, var(--color-brand) 16%, transparent));
+  font: inherit; padding: 0; cursor: pointer; appearance: none; transition: scale 200ms var(--ease-expo);
   animation: sb-sig-core calc(var(--duration-settle) * 1.5) var(--ease-expo) both; }
-.sb-signal__core:hover { scale: 1.02; }
+.sb-signal__core:hover { scale: 1.04; }
 .sb-signal__core:active { scale: .97; }
-.sb-signal__core:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
-.sb-signal__core svg { width: 50%; height: 50%; }
-.sb-signal[data-set="clinic"] .sb-signal__core { color: var(--color-health); border-color: color-mix(in oklch, var(--color-health) 28%, var(--color-line));
-  box-shadow: var(--shadow-md), 0 0 0 calc(6px * var(--ui-scale, 1)) color-mix(in oklch, var(--color-health) 6%, transparent); }
+.sb-signal__core:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 6px; }
+.sb-signal__core svg { width: 100%; height: 100%; }
+.sb-signal[data-set="clinic"] .sb-signal__core { color: var(--color-health);
+  filter: drop-shadow(0 8px 20px color-mix(in oklch, var(--color-health) 16%, transparent)); }
 @keyframes sb-sig-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sb-sig-fade-to { from { opacity: 0; } to { opacity: var(--o); } }
 @keyframes sb-sig-core { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
@@ -763,30 +759,30 @@ a.sb-btn { text-decoration: none; }
   70% { opacity: var(--o); transform: scale(1.03); } 100% { opacity: var(--o); transform: none; } }
 
 .sb-sighero__title { font: 600 max(12px, calc(60px * var(--ui-scale, 1)))/calc(64px * var(--ui-scale, 1)) var(--font-sans); letter-spacing: -0.03em;
-  color: var(--color-text); margin: calc(var(--space-2) * var(--ui-scale, 1)) 0 0; max-width: 16ch; text-wrap: balance; }
+  color: var(--color-text); margin: calc(var(--space-8) * var(--ui-scale, 1)) 0 0; max-width: 16ch; text-wrap: balance; }
 .sb-sighero__w { display: inline-block; animation: sb-sig-word calc(var(--duration-settle) * 1.3) var(--ease-expo) both; animation-delay: var(--d); }
 @keyframes sb-sig-word { from { opacity: 0; transform: translateY(.32em); } to { opacity: 1; transform: none; } }
-.sb-sighero .sb-hero__lead { margin: calc(var(--space-4) * var(--ui-scale, 1)) auto 0; }
-.sb-sighero .sb-hero__cta { justify-content: center; margin-top: calc(var(--space-6) * var(--ui-scale, 1)); }
-.sb-sighero__news { margin-top: calc(var(--space-4) * var(--ui-scale, 1)); }
+.sb-sighero .sb-sighero__title { margin-top: calc(var(--space-8) * var(--ui-scale, 1)); }
+.sb-sighero .sb-hero__lead { margin: calc(var(--space-6) * var(--ui-scale, 1)) auto 0; }
+.sb-sighero .sb-hero__cta { justify-content: center; margin-top: calc(var(--space-8) * var(--ui-scale, 1)); }
+.sb-sighero__news { margin-top: calc(var(--space-8) * var(--ui-scale, 1)); }
 .sb-rise-in { animation: sb-sig-word calc(var(--duration-settle) * 1.3) var(--ease-expo) both; animation-delay: var(--d); }
 
 /* Phones: the eight inner tiles only, set closer together */
 @media (max-width: 640px) {
-  .sb-sighero { padding-top: calc(var(--space-2) * var(--ui-scale, 1)); }
+  .sb-sighero { padding-top: calc(var(--space-6) * var(--ui-scale, 1)); }
   .sb-signal { --u: calc(100cqi / 620); --v: calc(100cqi / 500); width: 100%; height: calc(var(--v) * 380);
     -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 82%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 82%, transparent 100%); }
   .sb-signal__node--outer, .sb-signal__node--glyph { display: none; }
   .sb-sighero__title { font-size: max(12px, calc(38px * var(--ui-scale, 1))); line-height: calc(42px * var(--ui-scale, 1)); letter-spacing: -0.02em; }
 }
 /* Cheap phones and Data Saver: one quiet fade, no waves, no outer tiles */
-.sb-signal__waves--lite, .sb-signal--lite .sb-signal__node--outer, .sb-signal--lite .sb-signal__node--glyph { display: none; }
-.sb-signal--lite .sb-signal__node, .sb-signal--lite .sb-signal__tile::after { animation: none; }
+.sb-signal--lite .sb-signal__node--outer, .sb-signal--lite .sb-signal__node--glyph { display: none; }
 .sb-signal--lite .sb-signal__tile, .sb-signal--lite .sb-signal__ring { animation: sb-sig-fade-to var(--duration-slow) var(--ease-out) both; }
 @media (prefers-reduced-motion: reduce) {
   .sb-signal *, .sb-signal *::after, .sb-sighero__w, .sb-rise-in { animation: none !important; }
   .sb-signal__core { transition: none; }
-  .sb-signal__wave { display: none; }
+  .sb-signal__waves { display: none; }
 }
 /* ---------- Product hero (from savebytes.in): the product's name low on the left over a large, tilted, softened view of the product ---------- */
 .sb-prodhero { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: calc(720px * var(--ui-scale, 1)); padding: calc(var(--space-16) * var(--ui-scale, 1)) 0 calc(var(--space-16) * var(--ui-scale, 1)); }
@@ -818,6 +814,17 @@ a.sb-btn { text-decoration: none; }
   .sb-prodhero__line { font-size: max(12px, calc(17px * var(--ui-scale, 1))); line-height: calc(26px * var(--ui-scale, 1)); }
 }
 @media (prefers-reduced-motion: reduce) { .sb-prodhero__screen { animation: none; } }
+/* With a live scene behind it: the hero fills the screen, and only the name and one line sit low on the left. */
+.sb-prodhero--scene { min-height: max(calc(560px * var(--ui-scale, 1)), calc(100svh - var(--header-height) * var(--ui-scale, 1))); padding-bottom: calc(var(--space-16) * var(--ui-scale, 1)); }
+.sb-prodhero--scene .sb-prodhero__name { font-size: max(12px, calc(52px * var(--ui-scale, 1))); line-height: calc(58px * var(--ui-scale, 1)); letter-spacing: -0.03em; }
+.sb-prodhero--scene .sb-prodhero__line { font-size: max(12px, calc(18px * var(--ui-scale, 1))); line-height: calc(28px * var(--ui-scale, 1)); }
+.sb-prodhero--scene::after { background: linear-gradient(to top, var(--color-surface) 2%, transparent 30%), linear-gradient(to right, var(--color-surface) 6%, transparent 38%), linear-gradient(to bottom, var(--color-surface) 0, transparent 26%), linear-gradient(to left, var(--color-surface) 0, transparent 22%), radial-gradient(ellipse 60% 46% at 0 100%, var(--color-surface) 45%, transparent); }
+@media (max-width: 640px) {
+  .sb-prodhero--scene { padding-bottom: calc(var(--space-10) * var(--ui-scale, 1)); }
+  .sb-prodhero--scene .sb-prodhero__name { font-size: max(12px, calc(38px * var(--ui-scale, 1))); line-height: calc(44px * var(--ui-scale, 1)); }
+  .sb-prodhero--scene .sb-prodhero__line { font-size: max(12px, calc(17px * var(--ui-scale, 1))); line-height: calc(26px * var(--ui-scale, 1)); }
+  .sb-prodhero--scene::after { background: linear-gradient(to top, var(--color-surface) 20%, transparent 46%), linear-gradient(to bottom, var(--color-surface) 0, transparent 20%); }
+}
 /* ---------- Picture card (from savebytes.in): a picture of the product on top, a few words under it ---------- */
 .sb-piccard { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-surface); overflow: hidden; }
 .sb-piccard__art { position: relative; display: grid; place-items: center; height: calc(260px * var(--ui-scale, 1)); padding: calc(var(--space-6) * var(--ui-scale, 1)); overflow: hidden;

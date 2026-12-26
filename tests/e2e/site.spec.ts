@@ -97,3 +97,70 @@ test('hovering over Products in the header opens the dropdown automatically', as
   await page.mouse.move(10, 400);
   await expect(page.locator('.sb-siteheader__drop')).toBeHidden();
 });
+
+test('the site follows the device, light or dark, until the visitor chooses', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const html = page.locator('html');
+  const button = page.getByRole('switch', { name: 'Dark mode' });
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(button).toBeChecked();
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(15, 31, 54)');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await expect(html).toHaveAttribute('data-theme', 'light');
+
+  await button.click();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0f1f36');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await page.locator('footer a[href="/about"]').click();
+  await expect(page).toHaveURL(/\/about$/);
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0f1f36');
+});
+
+test('a dark page is dark before any site script runs', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.route('**/_next/static/**/*.js', (r) => r.abort());
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+const litPixels = (page: import('@playwright/test').Page) =>
+  page.locator('canvas.sb-signal__waves').evaluate((c: HTMLCanvasElement) => {
+    const d = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 40) n++;
+    return n;
+  });
+
+test('the hero waves keep coming without a tap', async ({ page }) => {
+  await page.goto('/');
+  for (let wave = 0; wave < 2; wave++) {
+    await expect.poll(() => litPixels(page), { timeout: 12000 }).toBeGreaterThan(500);
+    await expect.poll(() => litPixels(page), { timeout: 12000 }).toBeLessThan(200);
+  }
+});
+
+test('with reduced motion the hero is still', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('canvas.sb-signal__waves')).toBeHidden();
+  await expect(page.locator('.sb-signal__core')).toBeVisible();
+});
+
+test('the Health hero shows the name and people writing in a note behind it', async ({ page }) => {
+  await page.goto('/health');
+  await expect(page.locator('main h1').first()).toHaveText('SaveBytes Health');
+  await expect(page.locator('.sb-prodhero button')).toHaveCount(0);
+  const written = page.locator('.pg-live__typed--doctor').first();
+  await expect(written).toContainText('Acute', { timeout: 8000 });
+  await expect(written).toContainText('Acute tonsillitis. No allergies on record.', { timeout: 8000 });
+});
+
+test('with reduced motion the Health note is already written', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/health');
+  await expect(page.locator('.pg-live__typed--doctor').last()).toContainText('after food', { timeout: 1500 });
+});
